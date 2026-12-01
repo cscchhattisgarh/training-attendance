@@ -1,13 +1,13 @@
 {
   "trainings": [
     {
-      "id": "labour_ekyc_neeraj_hardev_1796110817275",
+      "id": "labour_ekyc_pushpen_kumar_verma_1796121883235",
       "topic_id": "labour_ekyc",
       "name": "Labour eKYC Training",
-      "trainer_name": "Neeraj Hardev",
-      "password": "940731",
-      "start_time": "2026-12-01T13:10:00+05:30",
-      "expiry": "2026-12-01T15:33:00+05:30"
+      "trainer_name": "Pushpen Kumar Verma",
+      "password": "847764",
+      "start_time": "2026-12-01T16:14:00+05:30",
+      "expiry": "2026-12-01T16:34:00+05:30"
     }
   ],
   "categories": [
