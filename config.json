@@ -1,13 +1,13 @@
 {
   "trainings": [
     {
-      "id": "wifi_choupal_neeraj_hardev_1795870525910",
-      "topic_id": "wifi_choupal",
-      "name": "BharatNet / WiFi Choupal",
+      "id": "labour_ekyc_neeraj_hardev_1796110817275",
+      "topic_id": "labour_ekyc",
+      "name": "Labour eKYC Training",
       "trainer_name": "Neeraj Hardev",
-      "password": "643377",
-      "start_time": "2026-11-28T18:30:00+05:30",
-      "expiry": "2026-11-28T19:10:00+05:30"
+      "password": "940731",
+      "start_time": "2026-12-01T13:10:00+05:30",
+      "expiry": "2026-12-01T15:33:00+05:30"
     }
   ],
   "categories": [
