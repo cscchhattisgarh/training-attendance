@@ -1,13 +1,13 @@
 {
   "trainings": [
     {
-      "id": "labour_ekyc_pushpen_kumar_verma_1796121883235",
+      "id": "labour_ekyc_pushpen_kumar_verma_1796230549029",
       "topic_id": "labour_ekyc",
       "name": "Labour eKYC Training",
       "trainer_name": "Pushpen Kumar Verma",
-      "password": "847764",
-      "start_time": "2026-12-01T16:14:00+05:30",
-      "expiry": "2026-12-01T16:34:00+05:30"
+      "password": "000000",
+      "start_time": "2026-12-02T22:25:00+05:30",
+      "expiry": "2026-12-02T23:45:00+05:30"
     }
   ],
   "categories": [
