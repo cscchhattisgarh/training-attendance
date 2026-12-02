@@ -88,10 +88,13 @@
       letter-spacing: 1px; border: 1px dashed #16a34a; word-break: break-all;
     }
 
-    /* Verification Box on Home */
-    .status-check-box { margin-top: 25px; padding-top: 20px; border-top: 1px dashed #cbd5e1; }
-    .toggle-link { color: #2563eb; font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: underline; }
-    #statusLookupPanel { display: none; margin-top: 15px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    /* Home Tabs */
+    .home-tabs { display: flex; gap: 8px; background: #f1f5f9; padding: 5px; border-radius: 10px; margin: 16px 0 18px; }
+    .home-tab-btn { flex: 1; padding: 11px 10px; font-size: 13px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; background: transparent; color: #475569; transition: all 0.2s ease; margin-top: 0; }
+    .home-tab-btn.active { background: #ffffff; color: #0f766e; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    #statusLookupPanel { background: #f8fafc; padding: 18px 16px; border-radius: 10px; border: 1.5px solid #cbd5e1; text-align: left; }
 
     /* ADSK order attendance form */
     #adskFormWrapper { display:none; width:92%; max-width:680px; background:#fff; border-radius:16px; padding:28px 24px; box-shadow:0 5px 25px rgba(0,0,0,.12); margin:24px auto; text-align:left; }
@@ -120,38 +123,49 @@
     <h1>CSC VLE Attendance For</h1>
     <h2 id="trainingTitle">Training Portal</h2>
     
-    <div class="subtitle">
-      Attendance Form खोलने के लिए<br>
-      कृपया Training Category चुनें और PIN दर्ज करें।
+    <div class="home-tabs">
+      <button type="button" id="tabBtnAttendance" class="home-tab-btn active" onclick="switchHomeTab('attendance')">📝 Mark Attendance</button>
+      <button type="button" id="tabBtnWhitelist" class="home-tab-btn" onclick="switchHomeTab('whitelist')">🔍 Check Labour eKYC Whitelisting Status</button>
     </div>
 
-    <form id="passwordForm">
-      <label for="trainingCategory">Training Category</label>
-      <select id="trainingCategory" required disabled>
-        <option value="">Loading available categories…</option>
-      </select>
-      <div id="categoryLoadStatus" aria-live="polite"></div>
-      <label for="password">Password</label>
-      <div class="password-wrapper">
-        <div class="password-mask" id="passwordMask">
-          <span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span>
-        </div>
-        <input type="password" inputmode="numeric" id="password" maxlength="6" autocomplete="off" oninput="updateMask(this)" required>
+    <!-- Tab 1: Mark Attendance -->
+    <div id="tabPaneAttendance" class="tab-pane active">
+      <div class="subtitle">
+        Attendance Form खोलने के लिए<br>
+        कृपया Training Category चुनें और PIN दर्ज करें।
       </div>
-      <button type="submit" id="verifyButton">Verify & Continue</button>
-    </form>
 
-    <div id="message" class="message"></div>
+      <form id="passwordForm">
+        <label for="trainingCategory">Training Category</label>
+        <select id="trainingCategory" required disabled>
+          <option value="">Loading available categories…</option>
+        </select>
+        <div id="categoryLoadStatus" aria-live="polite"></div>
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <div class="password-mask" id="passwordMask">
+            <span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span>
+          </div>
+          <input type="password" inputmode="numeric" id="password" maxlength="6" autocomplete="off" oninput="updateMask(this)" required>
+        </div>
+        <button type="submit" id="verifyButton">Verify & Continue</button>
+      </form>
 
-    <!-- Simple Status Lookup -->
-    <div class="status-check-box">
-      <span class="toggle-link" onclick="toggleStatusPanel()">🔍 Check My Attendance Status</span>
-      
+      <div id="message" class="message"></div>
+    </div>
+
+    <!-- Tab 2: Labour eKYC Whitelisting Status -->
+    <div id="tabPaneWhitelist" class="tab-pane">
+      <div class="subtitle" style="margin-bottom: 14px;">
+        Labour eKYC Whitelisting व Attendance Status<br>
+        चेक करने के लिए अपनी 12 अंकों की CSC ID दर्ज करें।
+      </div>
+
       <div id="statusLookupPanel">
-        <label for="checkCscId" style="font-size: 12px;">अपना 12 अंकों का CSC ID दर्ज करें:</label>
-        <input type="text" id="checkCscId" class="form-control" maxlength="12" inputmode="numeric" placeholder="Enter CSC ID">
-        <button type="button" onclick="verifyAttendanceStatus()" style="padding: 10px; font-size: 13px; background: #0f766e; margin-top: 8px;">Check Status</button>
-        <div id="statusResult" style="margin-top: 10px; font-size: 13px; font-weight: bold; text-align: center; line-height: 1.5;"></div>
+        <label for="checkCscId" style="font-size: 14px; font-weight: bold; color: #0f172a; display: block; margin-bottom: 6px;">अपना 12 अंकों का CSC ID दर्ज करें:</label>
+        <input type="text" id="checkCscId" class="form-control" maxlength="12" inputmode="numeric" placeholder="Enter 12-digit CSC ID" style="padding: 12px; font-size: 16px;" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 12)" onkeydown="if (event.key === 'Enter') { event.preventDefault(); verifyAttendanceStatus(); }">
+        <button type="button" onclick="verifyAttendanceStatus()" style="width: 100%; padding: 12px; font-size: 15px; font-weight: bold; background: #0f766e; margin-top: 10px;">Check Whitelisting Status</button>
+        <div id="statusResult" style="margin-top: 12px; font-size: 14px; font-weight: bold; text-align: center; line-height: 1.5;"></div>
       </div>
     </div>
 
@@ -297,6 +311,8 @@
       <tr><td class="label-col">District / Block:</td><td class="val-col" id="receiptDistBlock">--</td></tr>
       <tr><td class="label-col">Date & Time:</td><td class="val-col" id="receiptTime">--</td></tr>
     </table>
+
+    <div id="receiptPortalStatus" style="margin-bottom: 14px;"></div>
 
     <div style="background: #f0fdf4; border: 1px dashed #86efac; border-radius: 8px; padding: 10px; font-size: 12px; color: #166534; margin-bottom: 15px;">
       📸 <b>कृपया इस रसीद का स्क्रीनशॉट ले लें!</b><br>भविष्य में सत्यापन हेतु यही मान्य होगा।
@@ -642,9 +658,12 @@
       }
     }
 
-    function toggleStatusPanel() {
-      const p = document.getElementById("statusLookupPanel");
-      p.style.display = (p.style.display === "block") ? "none" : "block";
+    function switchHomeTab(tab) {
+      const isAttendance = tab === "attendance";
+      document.getElementById("tabBtnAttendance").classList.toggle("active", isAttendance);
+      document.getElementById("tabBtnWhitelist").classList.toggle("active", !isAttendance);
+      document.getElementById("tabPaneAttendance").classList.toggle("active", isAttendance);
+      document.getElementById("tabPaneWhitelist").classList.toggle("active", !isAttendance);
     }
 
     // Simplified Status Verification
@@ -668,6 +687,7 @@
             <div style="background: #dcfce7; color: #166534; padding: 12px; border-radius: 6px; border: 1px solid #86efac;">
               ✅ <b>आपकी प्रशिक्षण उपस्थिति सफलतापूर्वक दर्ज हो चुकी है!</b>
             </div>
+            ${renderLabourPortalStatusHtml(data.labourPortalStatus)}
           `;
         } else {
           resDiv.innerHTML = `<span style='color:#dc2626;'>❌ ${data.message}</span>`;
@@ -675,6 +695,24 @@
       } catch (err) {
         resDiv.innerHTML = "<span style='color:#dc2626;'>Network Error! कृपया पुनः प्रयास करें।</span>";
       }
+    }
+
+    function renderLabourPortalStatusHtml(status) {
+      if (status === "whitelisted" || status === "approved") {
+        return `
+          <div style="margin-top: 10px; background: #ecfdf5; color: #065f46; padding: 12px; border-radius: 6px; border: 1px solid #6ee7b7; font-size: 13px; text-align: left;">
+            ✅ <b>लेबर पोर्टल स्टेटस:</b> आपकी CSC ID लेबर पोर्टल में रजिस्टर और eKYC के लिए <b>Whitelist (Approved)</b> हो चुकी है।
+          </div>
+        `;
+      }
+      if (status === "not_registered") {
+        return `
+          <div style="margin-top: 10px; background: #fef2f2; color: #991b1b; padding: 12px; border-radius: 6px; border: 1px solid #fca5a5; font-size: 13px; text-align: left;">
+            ⚠️ <b>लेबर पोर्टल स्टेटस:</b> यह CSC ID लेबर पोर्टल में रजिस्टर नहीं है। कृपया पहले अपना रजिस्ट्रेशन करें और फिर दोबारा स्टेटस चेक करें।
+          </div>
+        `;
+      }
+      return "";
     }
 
     function extractTrainerInitials(session) {
@@ -1115,6 +1153,7 @@
           document.getElementById("receiptName").textContent = data.name;
           document.getElementById("receiptDistBlock").textContent = `${data.district} / ${data.block}`;
           document.getElementById("receiptTime").textContent = data.timestamp;
+          document.getElementById("receiptPortalStatus").innerHTML = renderLabourPortalStatusHtml(data.labourPortalStatus);
 
           document.getElementById("receiptCard").style.display = "block";
         } else {
