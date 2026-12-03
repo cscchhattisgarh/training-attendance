@@ -71,11 +71,16 @@
   <h2>Labour eKYC Whitelist Approval Panel</h2>
 
   <div class="toolbar">
+    <label for="filterSelect" style="font-weight:bold; font-size:14px;">Status:</label>
     <select id="filterSelect" onchange="onFilterChange()">
       <option value="requested">Requested</option>
       <option value="blank">Blank (Col K Empty)</option>
       <option value="registered">Registered (Ready to Approve)</option>
       <option value="not_registered">Not Registered</option>
+    </select>
+    <label for="districtSelect" style="font-weight:bold; font-size:14px;">District:</label>
+    <select id="districtSelect" onchange="onFilterChange()">
+      <option value="">All Districts</option>
     </select>
     <button id="refreshBtn" class="btn-refresh" onclick="loadList()">Refresh List</button>
     <button id="checkSelectedBtn" class="btn-check" onclick="checkSelected()">Check Status (Selected)</button>
@@ -155,6 +160,7 @@
       document.getElementById("approveSelectedBtn").disabled = show;
       document.getElementById("approveAllBtn").disabled = show;
       document.getElementById("filterSelect").disabled = show;
+      document.getElementById("districtSelect").disabled = show;
     }
 
     function setStatus(msg, type = "") {
@@ -188,8 +194,20 @@
       });
     }
 
+    function populateDistricts(districts) {
+      if (!Array.isArray(districts)) return;
+      const sel = document.getElementById("districtSelect");
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="">All Districts</option>' +
+        districts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      if (currentVal && districts.includes(currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
     async function loadList() {
       const filter = document.getElementById("filterSelect").value;
+      const district = document.getElementById("districtSelect").value;
       setStatus("");
       setLoading(true, "Fetching List....Please Wait");
       document.getElementById("selectAll").checked = false;
@@ -201,6 +219,7 @@
           body: JSON.stringify({
             action: "getRequestedList",
             filter,
+            district,
             offset: currentOffset,
             limit: PAGE_LIMIT,
           }),
@@ -217,6 +236,7 @@
           return;
         }
 
+        populateDistricts(data.districts);
         currentTotal = Number(data.total || 0);
         const items = data.items || [];
         updatePager();
