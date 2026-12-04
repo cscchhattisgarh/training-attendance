@@ -1,33 +1,6 @@
 {
   "trainings": [
     {
-      "id": "labour_ekyc_pushpen_kumar_verma_1796363913301",
-      "topic_id": "labour_ekyc",
-      "name": "Labour eKYC Training",
-      "trainer_name": "Pushpen Kumar Verma",
-      "password": "670148",
-      "start_time": "2026-12-04T11:30:00+05:30",
-      "expiry": "2026-12-04T17:30:00+05:30"
-    },
-    {
-      "id": "custom_sewa_setu_branding_training_neeta_sahu_1796365085817",
-      "topic_id": "custom_sewa_setu_branding_training",
-      "name": "Sewa Setu Branding Training",
-      "trainer_name": "Neeta Sahu",
-      "password": "398190",
-      "start_time": "2026-12-04T11:50:00+05:30",
-      "expiry": "2026-12-04T17:30:00+05:30"
-    },
-    {
-      "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796375994951",
-      "topic_id": "custom_farmer_fertilizer_sale_registration",
-      "name": "Farmer Fertilizer Sale Registration",
-      "trainer_name": "Surendra Das",
-      "password": "935200",
-      "start_time": "2026-12-04T14:49:00+05:30",
-      "expiry": "2026-12-04T15:30:00+05:30"
-    },
-    {
       "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796376215197",
       "topic_id": "custom_farmer_fertilizer_sale_registration",
       "name": "Farmer Fertilizer Sale Registration",
@@ -35,6 +8,15 @@
       "password": "308693",
       "start_time": "2026-12-04T15:30:00+05:30",
       "expiry": "2026-12-04T22:00:00+05:30"
+    },
+    {
+      "id": "adsk_micro_atm_thermal_printer_order_neeraj_hardev_1796387408834",
+      "topic_id": "adsk_micro_atm_thermal_printer_order",
+      "name": "ADSK - MICRO ATM & THERMAL PRINTER ORDER",
+      "trainer_name": "Neeraj Hardev",
+      "password": "911733",
+      "start_time": "2026-12-04T17:59:00+05:30",
+      "expiry": "2026-12-04T20:00:00+05:30"
     }
   ],
   "categories": [
