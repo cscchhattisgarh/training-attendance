@@ -61,6 +61,13 @@
       "destination_type": "spreadsheet",
       "spreadsheet_id": "1VAAZT6KlRXffDt4rV11K0wEntn5u2VZkxni5cxVFhd4",
       "sheet_gid": 1551503068
+    },
+    {
+      "topic_id": "custom_sewa_setu_branding_training",
+      "name": "Sewa Setu Branding Training",
+      "destination_type": "spreadsheet",
+      "spreadsheet_id": "1VAAZT6KlRXffDt4rV11K0wEntn5u2VZkxni5cxVFhd4",
+      "sheet_gid": 299687826
     }
   ]
 }
