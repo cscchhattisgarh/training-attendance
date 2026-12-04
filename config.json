@@ -17,6 +17,15 @@
       "password": "911733",
       "start_time": "2026-12-04T17:59:00+05:30",
       "expiry": "2026-12-04T20:00:00+05:30"
+    },
+    {
+      "id": "labour_ekyc_neeraj_hardev_1796389910797",
+      "topic_id": "labour_ekyc",
+      "name": "Labour eKYC Training",
+      "trainer_name": "Neeraj Hardev",
+      "password": "314623",
+      "start_time": "2026-12-04T18:41:00+05:30",
+      "expiry": "2026-12-04T19:15:00+05:30"
     }
   ],
   "categories": [
