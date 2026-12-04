@@ -26,6 +26,15 @@
       "password": "451975",
       "start_time": "2026-12-04T11:30:00+05:30",
       "expiry": "2026-12-04T11:50:00+05:30"
+    },
+    {
+      "id": "custom_sewa_setu_branding_training_neeta_sahu_1796365085817",
+      "topic_id": "custom_sewa_setu_branding_training",
+      "name": "Sewa Setu Branding Training",
+      "trainer_name": "Neeta Sahu",
+      "password": "398190",
+      "start_time": "2026-12-04T11:50:00+05:30",
+      "expiry": "2026-12-04T17:30:00+05:30"
     }
   ],
   "categories": [
