@@ -10,24 +10,6 @@
       "expiry": "2026-12-04T17:30:00+05:30"
     },
     {
-      "id": "wifi_choupal_neeraj_hardev_1796363982409",
-      "topic_id": "wifi_choupal",
-      "name": "BharatNet / WiFi Choupal",
-      "trainer_name": "Neeraj Hardev",
-      "password": "240183",
-      "start_time": "2026-12-04T11:30:00+05:30",
-      "expiry": "2026-12-04T11:50:00+05:30"
-    },
-    {
-      "id": "adsk_micro_atm_thermal_printer_order_neeraj_hardev_1796364021162",
-      "topic_id": "adsk_micro_atm_thermal_printer_order",
-      "name": "ADSK - MICRO ATM & THERMAL PRINTER ORDER",
-      "trainer_name": "Neeraj Hardev",
-      "password": "451975",
-      "start_time": "2026-12-04T11:30:00+05:30",
-      "expiry": "2026-12-04T11:50:00+05:30"
-    },
-    {
       "id": "custom_sewa_setu_branding_training_neeta_sahu_1796365085817",
       "topic_id": "custom_sewa_setu_branding_training",
       "name": "Sewa Setu Branding Training",
@@ -35,6 +17,15 @@
       "password": "398190",
       "start_time": "2026-12-04T11:50:00+05:30",
       "expiry": "2026-12-04T17:30:00+05:30"
+    },
+    {
+      "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796372688170",
+      "topic_id": "custom_farmer_fertilizer_sale_registration",
+      "name": "Farmer Fertilizer Sale Registration",
+      "trainer_name": "Surendra Das",
+      "password": "206439",
+      "start_time": "2026-12-04T13:55:00+05:30",
+      "expiry": "2026-12-04T14:15:00+05:30"
     }
   ],
   "categories": [
