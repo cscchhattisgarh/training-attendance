@@ -26,6 +26,15 @@
       "password": "935200",
       "start_time": "2026-12-04T14:49:00+05:30",
       "expiry": "2026-12-04T15:30:00+05:30"
+    },
+    {
+      "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796376215197",
+      "topic_id": "custom_farmer_fertilizer_sale_registration",
+      "name": "Farmer Fertilizer Sale Registration",
+      "trainer_name": "Surendra Das",
+      "password": "308693",
+      "start_time": "2026-12-04T15:30:00+05:30",
+      "expiry": "2026-12-04T22:00:00+05:30"
     }
   ],
   "categories": [
