@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labour eKYC DM Report</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px 16px;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    .header-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+    }
+    .header-banner h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .header-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .total-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card {
+      background: #fff;
+      border-radius: 0 0 12px 12px;
+      padding: 22px 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 190px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+    }
+    select {
+      padding: 9px 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: #0f172a;
+      outline: none;
+    }
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-left: auto;
+    }
+    button {
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      color: #fff;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-refresh { background: #2563eb; }
+    .btn-export { background: #059669; }
+    #statusMsg { margin-bottom: 10px; font-weight: 600; min-height: 20px; font-size: 14px; }
+    #statusMsg.error { color: #dc2626; }
+    #statusMsg.success { color: #059669; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      font-size: 13.5px;
+      border: 1px solid #cbd5e1;
+    }
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      border-bottom: 2px solid #94a3b8;
+    }
+    tbody tr:hover td { background: #f8fafc; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-done { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-reg { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+    .badge-notreg { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .badge-req { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-blank { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .empty-row { text-align: center; color: #64748b; padding: 28px; font-size: 14px; }
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .pager-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-page {
+      background: #334155;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .page-input {
+      width: 64px;
+      padding: 6px 8px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .btn-go {
+      background: #2563eb;
+      padding: 7px 13px;
+      font-size: 13px;
+    }
+    #loadingPopup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .popup-card {
+      background: #fff;
+      padding: 26px 36px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 700px) {
+      .actions-group { margin-left: 0; width: 100%; }
+      .filter-group { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-banner">
+      <div>
+        <h2>Labour eKYC Training & Whitelisting Report</h2>
+        <div class="header-sub">District Manager Portal • CSC State Office Chhattisgarh</div>
+      </div>
+      <div class="total-pill" id="totalBadge">Total Records: 0</div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="filter-group">
+          <label for="districtSelect">District</label>
+          <select id="districtSelect" onchange="onFilterChange()">
+            <option value="">All Districts</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="statusSelect">Status</label>
+          <select id="statusSelect" onchange="onFilterChange()">
+            <option value="all">All Status</option>
+            <option value="whitelisted">Whitelisted</option>
+            <option value="registered">Registered</option>
+            <option value="not_registered">Not Registered</option>
+            <option value="requested">Requested</option>
+            <option value="blank">Blank</option>
+          </select>
+        </div>
+
+        <div class="actions-group">
+          <button id="refreshBtn" class="btn-refresh" onclick="loadData()">↻ Refresh</button>
+          <button id="exportBtn" class="btn-export" onclick="exportToExcel()">⬇ Export to Excel</button>
+        </div>
+      </div>
+
+      <div id="statusMsg"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 60px;">S.No.</th>
+              <th>District</th>
+              <th>Block</th>
+              <th>GP / Ward</th>
+              <th>CSC ID</th>
+              <th>VLE Name</th>
+              <th>Mobile No</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="8" class="empty-row">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <div id="rangeInfo">Showing 0–0 of 0</div>
+        <div class="pager-controls">
+          <button id="firstBtn" class="btn-page" onclick="goToPage(1)" disabled>⏮ First</button>
+          <button id="prevBtn" class="btn-page" onclick="goToPage(currentPage - 1)" disabled>◀ Prev</button>
+          <span>Page</span>
+          <input type="number" id="pageInput" class="page-input" min="1" value="1" onkeydown="if (event.key === 'Enter') { event.preventDefault(); jumpToInputPage(); }" />
+          <span id="totalPagesText">of 1</span>
+          <button id="goBtn" class="btn-go" onclick="jumpToInputPage()">Go</button>
+          <button id="nextBtn" class="btn-page" onclick="goToPage(currentPage + 1)" disabled>Next ▶</button>
+          <button id="lastBtn" class="btn-page" onclick="goToPage(totalPages)" disabled>Last ⏭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingPopup">
+    <div class="popup-card">
+      <div class="spinner"></div>
+      <div id="loadingText">Loading....Please Wait</div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://labourekycsearch.pushpen29.workers.dev/";
+    const PAGE_SIZE = 10;
+    let allRecords = [];
+    let filteredRecords = [];
+    let currentPage = 1;
+    let totalRecords = 0;
+    let totalPages = 1;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getStatusBadgeHtml(status) {
+      const s = String(status || "Blank").trim();
+      const lower = s.toLowerCase();
+      if (lower === "whitelisted") return '<span class="badge badge-done">Whitelisted</span>';
+      if (lower === "registered") return '<span class="badge badge-reg">Registered</span>';
+      if (lower === "not registered") return '<span class="badge badge-notreg">Not Registered</span>';
+      if (lower === "requested") return '<span class="badge badge-req">Requested</span>';
+      return '<span class="badge badge-blank">Blank</span>';
+    }
+
+    function setLoading(show, text = "Loading....Please Wait") {
+      document.getElementById("loadingText").textContent = text;
+      document.getElementById("loadingPopup").style.display = show ? "flex" : "none";
+      document.getElementById("refreshBtn").disabled = show;
+      document.getElementById("exportBtn").disabled = show;
+      document.getElementById("districtSelect").disabled = show;
+      document.getElementById("statusSelect").disabled = show;
+    }
+
+    function setMessage(msg, type = "") {
+      const el = document.getElementById("statusMsg");
+      el.className = type;
+      el.textContent = msg;
+    }
+
+    function populateDistricts(districts) {
+      if (!Array.isArray(districts)) return;
+      const sel = document.getElementById("districtSelect");
+      const current = sel.value;
+      sel.innerHTML = '<option value="">All Districts</option>' +
+        districts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      if (current && districts.some((d) => d.toLowerCase() === current.toLowerCase())) {
+        const matched = districts.find((d) => d.toLowerCase() === current.toLowerCase());
+        sel.value = matched;
+      }
+    }
+
+    function updatePaginationUI() {
+      totalPages = Math.max(1, Math.ceil(totalRecords / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = totalRecords === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+      const end = Math.min(currentPage * PAGE_SIZE, totalRecords);
+
+      document.getElementById("totalBadge").textContent = `Total Records: ${totalRecords}`;
+      document.getElementById("rangeInfo").textContent = `Showing ${start}–${end} of ${totalRecords}`;
+      document.getElementById("pageInput").value = currentPage;
+      document.getElementById("pageInput").max = totalPages;
+      document.getElementById("totalPagesText").textContent = `of ${totalPages}`;
+
+      document.getElementById("firstBtn").disabled = currentPage <= 1;
+      document.getElementById("prevBtn").disabled = currentPage <= 1;
+      document.getElementById("nextBtn").disabled = currentPage >= totalPages;
+      document.getElementById("lastBtn").disabled = currentPage >= totalPages;
+    }
+
+    function onFilterChange() {
+      currentPage = 1;
+      applyFiltersAndRender();
+    }
+
+    function goToPage(page) {
+      const target = Math.max(1, Math.min(totalPages, Number(page) || 1));
+      if (target === currentPage) return;
+      currentPage = target;
+      renderCurrentPage();
+    }
+
+    function jumpToInputPage() {
+      const val = Number(document.getElementById("pageInput").value);
+      if (!val || val < 1 || val > totalPages) {
+        setMessage(`Please enter a page number between 1 and ${totalPages}.`, "error");
+        return;
+      }
+      goToPage(val);
+    }
+
+    function applyFiltersAndRender() {
+      const district = document.getElementById("districtSelect").value.trim().toLowerCase();
+      const filter = document.getElementById("statusSelect").value;
+
+      filteredRecords = allRecords.filter((item) => {
+        const stLower = String(item.status || "Blank").trim().toLowerCase();
+        let matchStatus = true;
+
+        if (filter === "whitelisted") matchStatus = stLower === "whitelisted";
+        else if (filter === "registered") matchStatus = stLower === "registered";
+        else if (filter === "not_registered") matchStatus = stLower === "not registered";
+        else if (filter === "requested") matchStatus = stLower === "requested";
+        else if (filter === "blank") matchStatus = stLower === "blank" || stLower === "";
+
+        if (!matchStatus) return false;
+        if (district && String(item.district || "").trim().toLowerCase() !== district) {
+          return false;
+        }
+        return true;
+      });
+
+      totalRecords = filteredRecords.length;
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      setMessage("");
+      updatePaginationUI();
+
+      const tbody = document.getElementById("tableBody");
+      const offset = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filteredRecords.slice(offset, offset + PAGE_SIZE);
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-row">No records found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map((item, idx) => `
+        <tr>
+          <td>${offset + idx + 1}</td>
+          <td>${escapeHtml(item.district)}</td>
+          <td>${escapeHtml(item.block)}</td>
+          <td>${escapeHtml(item.gpWard)}</td>
+          <td>${escapeHtml(item.cscId)}</td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.mobile)}</td>
+          <td>${getStatusBadgeHtml(item.status)}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadData() {
+      setMessage("");
+      setLoading(true, "Loading All Records....Please Wait");
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "getRequestedList",
+            filter: "all",
+            district: "",
+            offset: 0,
+            limit: 20000,
+          }),
+        });
+
+        const data = await res.json();
+        const tbody = document.getElementById("tableBody");
+
+        if (!data.success) {
+          setMessage("Error: " + (data.error || "Failed to load data"), "error");
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-row">Failed to load records.</td></tr>';
+          allRecords = [];
+          filteredRecords = [];
+          totalRecords = 0;
+          updatePaginationUI();
+          return;
+        }
+
+        allRecords = data.items || [];
+        populateDistricts(data.districts);
+        currentPage = 1;
+        applyFiltersAndRender();
+      } catch (err) {
+        setMessage("Network error: " + err.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function exportToExcel() {
+      const district = document.getElementById("districtSelect").value;
+      const filter = document.getElementById("statusSelect").value;
+
+      setMessage("");
+      if (filteredRecords.length === 0) {
+        setMessage("No records available to export.", "error");
+        return;
+      }
+
+      const exportRows = filteredRecords.map((item, idx) => ({
+        "S.No.": idx + 1,
+        "District": item.district,
+        "Block": item.block,
+        "GP / Ward": item.gpWard,
+        "CSC ID": item.cscId,
+        "VLE Name": item.name,
+        "Mobile No": item.mobile,
+        "Status": item.status,
+      }));
+
+      const distLabel = (district || "All_Districts").replace(/\s+/g, "_");
+      const statusLabel = filter.replace(/\s+/g, "_");
+      const fileName = `Labour_eKYC_${distLabel}_${statusLabel}.xlsx`;
+
+      if (typeof XLSX !== "undefined") {
+        const ws = XLSX.utils.json_to_sheet(exportRows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Labour_eKYC_Report");
+        XLSX.writeFile(wb, fileName);
+      } else {
+        const headers = Object.keys(exportRows[0]);
+        const csvLines = [
+          headers.join(","),
+          ...exportRows.map((row) =>
+            headers.map((h) => `"${String(row[h] || "").replace(/"/g, '""')}"`).join(",")
+          ),
+        ];
+        const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName.replace(/\.xlsx$/, ".csv");
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      setMessage(`Exported ${filteredRecords.length} records successfully!`, "success");
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
