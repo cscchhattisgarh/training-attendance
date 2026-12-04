@@ -17,6 +17,15 @@
       "password": "240183",
       "start_time": "2026-12-04T11:30:00+05:30",
       "expiry": "2026-12-04T11:50:00+05:30"
+    },
+    {
+      "id": "adsk_micro_atm_thermal_printer_order_neeraj_hardev_1796364021162",
+      "topic_id": "adsk_micro_atm_thermal_printer_order",
+      "name": "ADSK - MICRO ATM & THERMAL PRINTER ORDER",
+      "trainer_name": "Neeraj Hardev",
+      "password": "451975",
+      "start_time": "2026-12-04T11:30:00+05:30",
+      "expiry": "2026-12-04T11:50:00+05:30"
     }
   ],
   "categories": [
