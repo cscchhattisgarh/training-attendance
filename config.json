@@ -1,31 +1,13 @@
 {
   "trainings": [
     {
-      "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796376215197",
-      "topic_id": "custom_farmer_fertilizer_sale_registration",
-      "name": "Farmer Fertilizer Sale Registration",
-      "trainer_name": "Surendra Das",
-      "password": "308693",
-      "start_time": "2026-12-04T15:30:00+05:30",
-      "expiry": "2026-12-04T22:00:00+05:30"
-    },
-    {
-      "id": "adsk_micro_atm_thermal_printer_order_neeraj_hardev_1796387408834",
-      "topic_id": "adsk_micro_atm_thermal_printer_order",
-      "name": "ADSK - MICRO ATM & THERMAL PRINTER ORDER",
-      "trainer_name": "Neeraj Hardev",
-      "password": "911733",
-      "start_time": "2026-12-04T17:59:00+05:30",
-      "expiry": "2026-12-04T20:00:00+05:30"
-    },
-    {
-      "id": "labour_ekyc_neeraj_hardev_1796389910797",
+      "id": "labour_ekyc_pushpen_kumar_verma_1796462256119",
       "topic_id": "labour_ekyc",
       "name": "Labour eKYC Training",
-      "trainer_name": "Neeraj Hardev",
-      "password": "314623",
-      "start_time": "2026-12-04T18:41:00+05:30",
-      "expiry": "2026-12-04T19:15:00+05:30"
+      "trainer_name": "Pushpen Kumar Verma",
+      "password": "196962",
+      "start_time": "2026-12-05T14:50:00+05:30",
+      "expiry": "2026-12-05T15:10:00+05:30"
     }
   ],
   "categories": [
