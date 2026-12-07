@@ -1,22 +1,13 @@
 {
   "trainings": [
     {
-      "id": "labour_ekyc_pushpen_kumar_verma_1796471020496",
-      "topic_id": "labour_ekyc",
-      "name": "Labour eKYC Training",
-      "trainer_name": "Pushpen Kumar Verma",
-      "password": "566371",
-      "start_time": "2026-12-05T17:15:00+05:30",
-      "expiry": "2026-12-05T17:40:00+05:30"
-    },
-    {
-      "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796471041808",
+      "id": "custom_farmer_fertilizer_sale_registration_surendra_das_1796640570471",
       "topic_id": "custom_farmer_fertilizer_sale_registration",
       "name": "Farmer Fertilizer Sale Registration",
       "trainer_name": "Surendra Das",
-      "password": "340449",
-      "start_time": "2026-12-05T17:13:00+05:30",
-      "expiry": "2026-12-05T18:30:00+05:30"
+      "password": "972593",
+      "start_time": "2026-12-07T16:18:00+05:30",
+      "expiry": "2026-12-07T17:59:00+05:30"
     }
   ],
   "categories": [
