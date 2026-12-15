@@ -70,6 +70,13 @@
 <body>
   <h2>Labour eKYC Whitelist Approval Panel</h2>
 
+  <div class="toolbar" style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px 12px; border-radius:6px; margin-bottom:12px;">
+    <label for="adminKeyInput" style="font-weight:bold; font-size:13px;">🔐 Admin Access Key:</label>
+    <input type="password" id="adminKeyInput" placeholder="Enter Worker ADMIN_API_KEY" autocomplete="off" style="padding:7px 10px; font-size:13px; border:1px solid #cbd5e1; border-radius:4px; min-width:220px;" />
+    <button type="button" class="btn-refresh" style="padding:7px 12px; font-size:13px;" onclick="saveAdminKeyAndLoad()">Unlock & Load</button>
+    <button type="button" class="btn-page" onclick="clearAdminKey()">Lock</button>
+  </div>
+
   <div class="toolbar">
     <label for="filterSelect" style="font-weight:bold; font-size:14px;">Status:</label>
     <select id="filterSelect" onchange="onFilterChange()">
@@ -132,6 +139,37 @@
     const PAGE_LIMIT = 200;
     let currentOffset = 0;
     let currentTotal = 0;
+
+    function getAdminKey() {
+      return (sessionStorage.getItem("labour_admin_key") || "").trim();
+    }
+
+    function workerHeaders() {
+      const h = { "Content-Type": "application/json" };
+      const key = getAdminKey();
+      if (key) h["X-Admin-Key"] = key;
+      return h;
+    }
+
+    function saveAdminKeyAndLoad() {
+      const val = (document.getElementById("adminKeyInput").value || "").trim();
+      if (!val) {
+        setStatus("Please enter the Admin Access Key.", "error");
+        return;
+      }
+      sessionStorage.setItem("labour_admin_key", val);
+      currentOffset = 0;
+      loadList();
+    }
+
+    function clearAdminKey() {
+      sessionStorage.removeItem("labour_admin_key");
+      document.getElementById("adminKeyInput").value = "";
+      document.getElementById("tableBody").innerHTML = '<tr><td colspan="9" class="empty-row">Session locked. Enter Admin Access Key to load records.</td></tr>';
+      currentTotal = 0;
+      updatePager();
+      setStatus("Admin key cleared from this session.", "");
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -215,7 +253,7 @@
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: workerHeaders(),
           body: JSON.stringify({
             action: "getRequestedList",
             filter,
@@ -279,7 +317,7 @@
       const statusCell = rowEl.querySelector(".status-cell");
       const res = await fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: workerHeaders(),
         body: JSON.stringify({ cscId, action: "checkAndSaveStatus" }),
       });
       const data = await res.json();
@@ -347,7 +385,7 @@
 
       const res = await fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: workerHeaders(),
         body: JSON.stringify({ cscId, action: "approveCsc", skipSearch }),
       });
 
