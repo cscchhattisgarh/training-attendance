@@ -323,6 +323,22 @@
     let totalRecords = 0;
     let totalPages = 1;
 
+    function getAdminKey() {
+      let key = (sessionStorage.getItem("labour_admin_key") || "").trim();
+      if (!key) {
+        key = (prompt("Enter Labour eKYC Admin Access Key:") || "").trim();
+        if (key) sessionStorage.setItem("labour_admin_key", key);
+      }
+      return key;
+    }
+
+    function workerHeaders() {
+      const h = { "Content-Type": "application/json" };
+      const key = getAdminKey();
+      if (key) h["X-Admin-Key"] = key;
+      return h;
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -468,7 +484,7 @@
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: workerHeaders(),
           body: JSON.stringify({
             action: "getRequestedList",
             filter: "all",
@@ -482,6 +498,7 @@
         const tbody = document.getElementById("tableBody");
 
         if (!data.success) {
+          if (res.status === 401) sessionStorage.removeItem("labour_admin_key");
           setMessage("Error: " + (data.error || "Failed to load data"), "error");
           tbody.innerHTML = '<tr><td colspan="8" class="empty-row">Failed to load records.</td></tr>';
           allRecords = [];
