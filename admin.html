@@ -97,7 +97,7 @@
       <h2>1. Admin Verification</h2>
       <label for="token">Admin PIN / Password <span>*</span></label>
       <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx" autocomplete="current-password" required>
-      <p class="helper-text">Is field mein GitHub PAT daalein. Token browser mein locally save rahega.</p>
+      <p class="helper-text">Is field mein GitHub PAT daalein. Token sirf current tab session (`sessionStorage`) mein rahega aur tab band hote hi automatically delete ho jayega. (Shared PC par use ke baad tab band karein.)</p>
     </section>
     <div class="admin-tabs" role="tablist" aria-label="Admin options">
       <button type="button" class="admin-tab" id="scheduleTab" role="tab" aria-selected="true" aria-controls="schedulePanel">Training Schedule</button>
@@ -211,7 +211,13 @@
     let categoryBackends = Object.fromEntries(DEFAULT_CATEGORY_BACKENDS.map(category => [category.topic_id, { ...category }]));
     let matchedCategoryTopicId = "";
 
-    document.getElementById("token").value = localStorage.getItem("gh_pat") || "";
+    localStorage.removeItem("gh_pat"); // Purge legacy persistent token storage
+    document.getElementById("token").value = sessionStorage.getItem("gh_pat") || "";
+    document.getElementById("token").addEventListener("input", e => {
+      const val = e.target.value.trim();
+      if (val) sessionStorage.setItem("gh_pat", val);
+      else sessionStorage.removeItem("gh_pat");
+    });
 
     function getCurrentDateTimeLocal() {
       const now = new Date();
@@ -480,7 +486,7 @@
           const rows = sessions.map(session => {
             const start = parseSessionDate(session.start_time);
             const state = start && start > now ? "Scheduled" : "Active";
-            return `<tr><td>${getTopicLabel(session.topic_id)}</td><td>${session.trainer_name || "—"}</td><td>${session.password || "—"}</td><td>${formatISTDisplay(session.start_time)}</td><td>${formatISTDisplay(session.expiry)}</td><td>${state}</td></tr>`;
+            return `<tr><td>${escapeHtml(getTopicLabel(session.topic_id))}</td><td>${escapeHtml(session.trainer_name || "—")}</td><td>${escapeHtml(session.password || "—")}</td><td>${escapeHtml(formatISTDisplay(session.start_time))}</td><td>${escapeHtml(formatISTDisplay(session.expiry))}</td><td>${escapeHtml(state)}</td></tr>`;
           }).join("");
           liveContent.innerHTML = `${vleLink}<div class="table-wrap"><table class="sessions-table"><thead><tr><th>Training Category</th><th>Trainer</th><th>Password</th><th>Start (IST)</th><th>Expiry (IST)</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         } else {
