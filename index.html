@@ -247,6 +247,16 @@
         <div class="field-hint"><span>डिजिटल उपस्थिति रसीद इस ईमेल पते पर भेजी जाएगी</span></div>
       </div>
 
+      <!-- DPDP Act 2025 Consent Notice (Unchecked by Default) -->
+      <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:11px 13px;margin:14px 0;font-size:12px;color:#1e293b;text-align:left;">
+        <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;margin:0;font-weight:normal;">
+          <input type="checkbox" id="dpdpConsent" required style="margin-top:3px;width:16px;height:16px;flex-shrink:0;">
+          <span>
+            <strong>सहमति सूचना (DPDP Act 2025 — v1.0):</strong> मैं स्वेच्छा से इस प्रशिक्षण उपस्थिति हेतु अपना आवश्यक डेटा प्रदान करने की सहमति देता/देती हूँ। यह जानकारी केवल प्रशिक्षण व सेवा निगरानी के लिए सुरक्षित उपयोग की जाएगी। सहमति वापस लेने या डेटा सुधार/हटाने हेतु निर्धारित CSC राज्य टीम / शिकायत निवारण अधिकारी से संपर्क करें।
+          </span>
+        </label>
+      </div>
+
       <button type="submit" id="submitFormBtn">Submit Attendance</button>
     </form>
     <div id="formSubmissionMsg" class="message"></div>
@@ -285,6 +295,16 @@
         <div class="adsk-field"><label for="adskPrinterInterest">Interested for Thermal Printer Order? *</label><select id="adskPrinterInterest" required><option value="">-- Select Yes/No --</option><option>Yes</option><option>No</option></select></div>
         <div class="adsk-field" id="adskPrinterDateWrap" style="display:none;"><label for="adskPrinterDate">Expected Thermal Printer Order Date *</label><input id="adskPrinterDate" type="date"></div>
       </div>
+      <!-- DPDP Act 2025 Consent Notice (Unchecked by Default) -->
+      <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:11px 13px;margin:14px 0;font-size:12px;color:#1e293b;text-align:left;">
+        <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;margin:0;font-weight:normal;">
+          <input type="checkbox" id="adskDpdpConsent" required style="margin-top:3px;width:16px;height:16px;flex-shrink:0;">
+          <span>
+            <strong>सहमति सूचना (DPDP Act 2025 — v1.0):</strong> मैं स्वेच्छा से इस ADSK प्रशिक्षण उपस्थिति व ऑर्डर रुचि सर्वे हेतु अपना आवश्यक डेटा प्रदान करने की सहमति देता/देती हूँ। सहमति वापस लेने या डेटा सुधार/हटाने हेतु निर्धारित CSC राज्य टीम / शिकायत निवारण अधिकारी से संपर्क करें।
+          </span>
+        </label>
+      </div>
+
       <button type="submit" id="adskSubmitBtn">Submit Attendance</button>
     </form>
     <div id="adskMessage"></div>
