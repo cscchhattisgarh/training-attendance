@@ -1,13 +1,13 @@
 {
   "trainings": [
     {
-      "id": "adsk_micro_atm_thermal_printer_order_pushpen_kumar_verma_1797150356642",
-      "topic_id": "adsk_micro_atm_thermal_printer_order",
-      "name": "ADSK - MICRO ATM & THERMAL PRINTER ORDER",
+      "id": "labour_ekyc_pushpen_kumar_verma_1797500513091",
+      "topic_id": "labour_ekyc",
+      "name": "Labour eKYC Training",
       "trainer_name": "Pushpen Kumar Verma",
-      "password": "319784",
-      "start_time": "2026-12-13T13:55:00+05:30",
-      "expiry": "2026-12-13T14:25:00+05:30"
+      "password": "532889",
+      "start_time": "2026-12-17T15:15:00+05:30",
+      "expiry": "2026-12-17T15:45:00+05:30"
     }
   ],
   "categories": [
