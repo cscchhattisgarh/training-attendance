@@ -237,7 +237,7 @@
     <div class="header-banner">
       <div>
         <h2>Labour eKYC Training & Whitelisting Report</h2>
-        <div class="header-sub">District Manager Portal • CSC State Office Chhattisgarh</div>
+        <div class="header-sub">District Manager Portal • State Operations Office Chhattisgarh</div>
       </div>
       <div class="total-pill" id="totalBadge">Total Records: 0</div>
     </div>
@@ -323,6 +323,15 @@
     let totalRecords = 0;
     let totalPages = 1;
 
+    function getLockedDmDistrict() {
+      try {
+        const hp = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+        const sp = new URLSearchParams(window.location.search);
+        return String(hp.get("dmDistrict") || sp.get("dmDistrict") || "").trim();
+      } catch (e) { return ""; }
+    }
+    const LOCKED_DM_DISTRICT = getLockedDmDistrict();
+
     function getAdminKey() {
       let key = (sessionStorage.getItem("labour_admin_key") || "").trim();
       if (!key) {
@@ -379,7 +388,18 @@
       const current = sel.value;
       sel.innerHTML = '<option value="">All Districts</option>' +
         districts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
-      if (current && districts.some((d) => d.toLowerCase() === current.toLowerCase())) {
+      if (LOCKED_DM_DISTRICT) {
+        const matched = districts.find((d) => d.toLowerCase() === LOCKED_DM_DISTRICT.toLowerCase());
+        if (matched) sel.value = matched;
+        else {
+          const opt = document.createElement("option");
+          opt.value = LOCKED_DM_DISTRICT;
+          opt.textContent = LOCKED_DM_DISTRICT;
+          sel.appendChild(opt);
+          sel.value = LOCKED_DM_DISTRICT;
+        }
+        sel.disabled = true;
+      } else if (current && districts.some((d) => d.toLowerCase() === current.toLowerCase())) {
         const matched = districts.find((d) => d.toLowerCase() === current.toLowerCase());
         sel.value = matched;
       }
@@ -488,7 +508,7 @@
           body: JSON.stringify({
             action: "getRequestedList",
             filter: "all",
-            district: "",
+            district: LOCKED_DM_DISTRICT || "",
             offset: 0,
             limit: 20000,
           }),
@@ -573,4 +593,3 @@
   </script>
 </body>
 </html>
-
