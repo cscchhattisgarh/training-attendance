@@ -140,6 +140,15 @@
     let currentOffset = 0;
     let currentTotal = 0;
 
+    function getLockedDmDistrict() {
+      try {
+        const hp = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+        const sp = new URLSearchParams(window.location.search);
+        return String(hp.get("dmDistrict") || sp.get("dmDistrict") || "").trim();
+      } catch (e) { return ""; }
+    }
+    const LOCKED_DM_DISTRICT = getLockedDmDistrict();
+
     function getAdminKey() {
       return (sessionStorage.getItem("labour_admin_key") || "").trim();
     }
@@ -238,14 +247,25 @@
       const currentVal = sel.value;
       sel.innerHTML = '<option value="">All Districts</option>' +
         districts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
-      if (currentVal && districts.includes(currentVal)) {
+      if (LOCKED_DM_DISTRICT) {
+        const matched = districts.find((d) => d.toLowerCase() === LOCKED_DM_DISTRICT.toLowerCase());
+        if (matched) sel.value = matched;
+        else {
+          const opt = document.createElement("option");
+          opt.value = LOCKED_DM_DISTRICT;
+          opt.textContent = LOCKED_DM_DISTRICT;
+          sel.appendChild(opt);
+          sel.value = LOCKED_DM_DISTRICT;
+        }
+        sel.disabled = true;
+      } else if (currentVal && districts.includes(currentVal)) {
         sel.value = currentVal;
       }
     }
 
     async function loadList() {
       const filter = document.getElementById("filterSelect").value;
-      const district = document.getElementById("districtSelect").value;
+      const district = LOCKED_DM_DISTRICT || document.getElementById("districtSelect").value;
       setStatus("");
       setLoading(true, "Fetching List....Please Wait");
       document.getElementById("selectAll").checked = false;
@@ -476,4 +496,3 @@
   </script>
 </body>
 </html>
-
