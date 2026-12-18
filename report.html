@@ -86,7 +86,7 @@
   </div>
   <main class="shell">
     <header class="header">
-      <div class="brand"><div class="brand-mark">▤</div><div><h1>District Training &amp; Attendance</h1><p>CSC State Office Chhattisgarh · ADSK order response report</p></div></div>
+      <div class="brand"><div class="brand-mark">▤</div><div><h1>District Training &amp; Attendance</h1><p>State Operations Office Chhattisgarh · ADSK order response report</p></div></div>
       <div id="reportDistrictHeading" class="district-badge">All Districts</div>
     </header>
 
@@ -125,6 +125,13 @@
   </main>
   <script>
     const REPORT_API_URL = "https://script.google.com/macros/s/AKfycbyMkAmT805x5KQW5WEwph86POb_ECh_YAMdhss1bhn323j1fWzct14mcQPmJBGpFNKP/exec";
+    const LOCKED_DM_DISTRICT = (() => {
+      try {
+        const hp = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+        const sp = new URLSearchParams(window.location.search);
+        return String(hp.get("dmDistrict") || sp.get("dmDistrict") || "").trim();
+      } catch (e) { return ""; }
+    })();
     let allDistricts = [];
     let allBlocks = [];
     let districtSummaries = [];
@@ -243,6 +250,17 @@
         statewideSummary=result.summary||{};
         updateSummaryScope();
         districtSelect.innerHTML='<option value="">All Districts</option>'+allDistricts.map(d=>`<option value="${escapeHtml(d.districtCode)}">${escapeHtml(d.districtName)}</option>`).join("");
+        if(LOCKED_DM_DISTRICT){
+          const norm=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+          const target=norm(LOCKED_DM_DISTRICT);
+          const matched=allDistricts.find(d=>norm(d.districtName)===target||norm(d.districtCode)===target);
+          if(matched){
+            districtSelect.value=matched.districtCode;
+            districtSelect.disabled=true;
+            await onDistrictChange();
+            return;
+          }
+        }
         fillBlockOptions();
         renderDistrictSummary();
         setStatus(`${allDistricts.length} districts and ${allBlocks.length} blocks loaded.`,"success");
