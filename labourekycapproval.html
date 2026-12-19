@@ -70,7 +70,7 @@
 <body>
   <h2>Labour eKYC Whitelist Approval Panel</h2>
 
-  <div class="toolbar" style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px 12px; border-radius:6px; margin-bottom:12px;">
+  <div id="adminKeyToolbar" class="toolbar" style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px 12px; border-radius:6px; margin-bottom:12px;">
     <label for="adminKeyInput" style="font-weight:bold; font-size:13px;">🔐 Admin Access Key:</label>
     <input type="password" id="adminKeyInput" placeholder="Enter Worker ADMIN_API_KEY" autocomplete="off" style="padding:7px 10px; font-size:13px; border:1px solid #cbd5e1; border-radius:4px; min-width:220px;" />
     <button type="button" class="btn-refresh" style="padding:7px 12px; font-size:13px;" onclick="saveAdminKeyAndLoad()">Unlock & Load</button>
@@ -147,7 +147,19 @@
         return String(hp.get("dmDistrict") || sp.get("dmDistrict") || "").trim();
       } catch (e) { return ""; }
     }
+    function getPortalToken() {
+      try {
+        const hp = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+        const sp = new URLSearchParams(window.location.search);
+        return String(hp.get("portalToken") || sp.get("portalToken") || "").trim();
+      } catch (e) { return ""; }
+    }
     const LOCKED_DM_DISTRICT = getLockedDmDistrict();
+    const PORTAL_TOKEN = getPortalToken();
+    if (PORTAL_TOKEN) {
+      const tb = document.getElementById("adminKeyToolbar");
+      if (tb) tb.style.display = "none";
+    }
 
     function getAdminKey() {
       return (sessionStorage.getItem("labour_admin_key") || "").trim();
@@ -155,6 +167,7 @@
 
     function workerHeaders() {
       const h = { "Content-Type": "application/json" };
+      if (PORTAL_TOKEN) h["X-Portal-Token"] = PORTAL_TOKEN;
       const key = getAdminKey();
       if (key) h["X-Admin-Key"] = key;
       return h;
@@ -168,7 +181,11 @@
       }
       sessionStorage.setItem("labour_admin_key", val);
       currentOffset = 0;
+      if (PORTAL_TOKEN || getAdminKey()) {
       loadList();
+    } else {
+      document.getElementById("tableBody").innerHTML = '<tr><td colspan="9" class="empty-row">Please open this module from the Unified Portal (DM/Admin Login), or enter Admin Access Key above.</td></tr>';
+    }
     }
 
     function clearAdminKey() {
@@ -227,12 +244,20 @@
 
     function onFilterChange() {
       currentOffset = 0;
+      if (PORTAL_TOKEN || getAdminKey()) {
       loadList();
+    } else {
+      document.getElementById("tableBody").innerHTML = '<tr><td colspan="9" class="empty-row">Please open this module from the Unified Portal (DM/Admin Login), or enter Admin Access Key above.</td></tr>';
+    }
     }
 
     function changePage(dir) {
       currentOffset = Math.max(0, currentOffset + dir * PAGE_LIMIT);
+      if (PORTAL_TOKEN || getAdminKey()) {
       loadList();
+    } else {
+      document.getElementById("tableBody").innerHTML = '<tr><td colspan="9" class="empty-row">Please open this module from the Unified Portal (DM/Admin Login), or enter Admin Access Key above.</td></tr>';
+    }
     }
 
     function toggleSelectAll(checked) {
@@ -492,7 +517,11 @@
       approveRowsBatch(allPendingRows);
     }
 
-    loadList();
+    if (PORTAL_TOKEN || getAdminKey()) {
+      loadList();
+    } else {
+      document.getElementById("tableBody").innerHTML = '<tr><td colspan="9" class="empty-row">Please open this module from the Unified Portal (DM/Admin Login), or enter Admin Access Key above.</td></tr>';
+    }
   </script>
 </body>
 </html>
