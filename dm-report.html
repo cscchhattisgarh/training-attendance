@@ -330,9 +330,18 @@
         return String(hp.get("dmDistrict") || sp.get("dmDistrict") || "").trim();
       } catch (e) { return ""; }
     }
+    function getPortalToken() {
+      try {
+        const hp = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+        const sp = new URLSearchParams(window.location.search);
+        return String(hp.get("portalToken") || sp.get("portalToken") || "").trim();
+      } catch (e) { return ""; }
+    }
     const LOCKED_DM_DISTRICT = getLockedDmDistrict();
+    const PORTAL_TOKEN = getPortalToken();
 
     function getAdminKey() {
+      if (PORTAL_TOKEN) return "";
       let key = (sessionStorage.getItem("labour_admin_key") || "").trim();
       if (!key) {
         key = (prompt("Enter Labour eKYC Admin Access Key:") || "").trim();
@@ -343,6 +352,7 @@
 
     function workerHeaders() {
       const h = { "Content-Type": "application/json" };
+      if (PORTAL_TOKEN) h["X-Portal-Token"] = PORTAL_TOKEN;
       const key = getAdminKey();
       if (key) h["X-Admin-Key"] = key;
       return h;
