@@ -289,6 +289,201 @@
     #searchResult th, #searchResult tr:first-child, #searchResult th * {
       color: #000000 !important; background-color: #f4f4f4 !important;
     }
+
+    /* Tab 3: Excel Analytics Report */
+    .analytics-upload-box {
+      border: 2px dashed #93c5fd;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .analytics-upload-box.dragover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+    .analytics-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .analytics-section-title {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-card.green { border-top-color: #16a34a; }
+    .kpi-card.amber { border-top-color: #d97706; }
+    .kpi-card.purple { border-top-color: #7c3aed; }
+    .kpi-card.rose { border-top-color: #dc2626; }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.4px;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 2px 0;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #475569;
+    }
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rank-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+    .rank-list li:last-child { border-bottom: none; }
+    .month-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      min-height: 180px;
+      padding: 16px 8px 4px 8px;
+      overflow-x: auto;
+    }
+    .month-bar-col {
+      flex: 1;
+      min-width: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .month-bar-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .month-bar-track {
+      width: 100%;
+      max-width: 48px;
+      height: 120px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .month-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.3s ease;
+    }
+    .month-bar-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      text-align: center;
+    }
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .prog-bg {
+      flex: 1;
+      min-width: 60px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: #16a34a;
+      border-radius: 99px;
+    }
+    .analytics-table-wrap {
+      overflow-x: auto;
+      max-height: 440px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .analytics-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .analytics-table-wrap th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 9px 10px;
+      border-bottom: 2px solid #cbd5e1;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .analytics-table-wrap td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+    .analytics-table-wrap tr:hover td {
+      background: #f8fafc;
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
   </style>
 </head>
 <body>
@@ -304,6 +499,7 @@
     <div class="report-tabs" role="tablist">
       <button type="button" id="tabBtnReport" class="report-tab-btn active" onclick="switchReportTab('report')">📊 All Records Report</button>
       <button type="button" id="tabBtnSearch" class="report-tab-btn" onclick="switchReportTab('search')">🔍 Search CSC ID for Whitelist</button>
+      <button type="button" id="tabBtnAnalytics" class="report-tab-btn" onclick="switchReportTab('analytics')">📈 Labour Report Analytics</button>
     </div>
 
     <div id="tabPanelReport">
@@ -388,6 +584,123 @@
         <div id="searchResult"></div>
       </div>
     </div>
+
+    <div id="tabPanelAnalytics" style="display:none;">
+      <div class="analytics-upload-box">
+        <div>
+          <h3 style="margin:0 0 4px 0; font-size:17px; color:#0f172a;">Labour eKYC Overall Analytics (Google Sheet: Labour_Report)</h3>
+          <div style="font-size:13px; color:#475569;" id="analyticsFileStatus">Click Refresh or wait while data loads automatically from Labour_Report sheet...</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="analyticsRefreshBtn" class="btn-primary" onclick="loadLabourAnalytics(true)">🔄 Refresh Report</button>
+          <button type="button" id="analyticsExportAllBtn" class="btn-success" style="display:none;" onclick="exportAnalyticsSummaryExcel()">⬇ Export District Summary</button>
+        </div>
+      </div>
+
+      <div id="analyticsDashboard" style="display:none;">
+        <!-- 1. KPI Cards -->
+        <div class="kpi-grid" id="analyticsKpiGrid"></div>
+
+        <!-- 2. Top 5 vs Bottom 5 Districts -->
+        <div class="dual-grid">
+          <div class="analytics-section" style="margin-bottom:0;">
+            <div class="analytics-section-title">🏆 Top 5 Performing Districts (by Total Achvmnt)</div>
+            <ul class="rank-list" id="analyticsTop5List"></ul>
+          </div>
+          <div class="analytics-section" style="margin-bottom:0;">
+            <div class="analytics-section-title">⚠️ Bottom 5 Districts (Need Focus)</div>
+            <ul class="rank-list" id="analyticsBottom5List"></ul>
+          </div>
+        </div>
+
+        <!-- 3. Monthly Trend -->
+        <div class="analytics-section" style="margin-top:18px;">
+          <div class="analytics-section-title">
+            <span>📅 Month-wise Achievement Trend</span>
+            <span id="analyticsTrendMeta" style="font-size:12px; font-weight:500; color:#64748b;"></span>
+          </div>
+          <div class="month-bars" id="analyticsMonthBars"></div>
+        </div>
+
+        <!-- 4. ADSK vs Non-ADSK & Inactive ADSK Breakdown -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK & Inactive Analysis</span>
+            <span style="font-size:12px; font-weight:500; color:#64748b;">Auto-computed from Labour_Report</span>
+          </div>
+          <div class="analytics-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>District</th>
+                  <th>Total CSCs</th>
+                  <th>ADSK (MOU)</th>
+                  <th>ADSK Active</th>
+                  <th>ADSK Inactive</th>
+                  <th>ADSK Achvmnt</th>
+                  <th>Non-ADSK</th>
+                  <th>Non-ADSK Achvmnt</th>
+                  <th>ADSK Share %</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsAdskTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Full District Summary Report -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span>📊 District-wise Performance Summary Report</span>
+            <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;" />
+          </div>
+          <div class="analytics-table-wrap">
+            <table id="analyticsDistTable">
+              <thead id="analyticsDistThead"></thead>
+              <tbody id="analyticsDistTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. CSC / VLE Performance Drilldown -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span>🔎 CSC / VLE Performance Drilldown</span>
+            <button type="button" class="btn-success" style="padding:6px 12px; font-size:12px;" onclick="exportFilteredVleExcel()">⬇ Export Filtered CSCs</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <select id="analyticsVleDistFilter" onchange="loadVleDrilldownPage(1)" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;">
+              <option value="">All Districts</option>
+            </select>
+            <select id="analyticsVleSegFilter" onchange="loadVleDrilldownPage(1)" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;">
+              <option value="all">All Segments</option>
+              <option value="top100">Top Performers (100+)</option>
+              <option value="active">Active (1 - 99)</option>
+              <option value="zero">Zero Activity (0)</option>
+              <option value="adsk_inactive">ADSK Inactive</option>
+              <option value="adsk">ADSK (MOU Completed)</option>
+              <option value="non_adsk">Non-ADSK</option>
+            </select>
+            <input type="text" id="analyticsVleSearch" placeholder="Search CSC ID / VLE / Block..." oninput="debouncedVleSearch()" style="flex:1; min-width:200px; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;" />
+          </div>
+          <div id="analyticsVleCountInfo" style="font-size:12.5px; color:#475569; margin-bottom:8px;"></div>
+          <div class="analytics-table-wrap">
+            <table>
+              <thead id="analyticsVleThead"></thead>
+              <tbody id="analyticsVleTbody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:13px;">
+            <span id="analyticsVlePageInfo"></span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-secondary" id="analyticsVlePrevBtn" onclick="changeVlePage(-1)">◀ Prev</button>
+              <button type="button" class="btn-secondary" id="analyticsVleNextBtn" onclick="changeVlePage(1)">Next ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="loadingPopup">
@@ -407,11 +720,387 @@
     let totalPages = 1;
 
     function switchReportTab(tab) {
-      const isSearch = tab === "search";
-      document.getElementById("tabPanelReport").style.display = isSearch ? "none" : "block";
-      document.getElementById("tabPanelSearch").style.display = isSearch ? "block" : "none";
-      document.getElementById("tabBtnReport").classList.toggle("active", !isSearch);
-      document.getElementById("tabBtnSearch").classList.toggle("active", isSearch);
+      document.getElementById("tabPanelReport").style.display = tab === "report" ? "block" : "none";
+      document.getElementById("tabPanelSearch").style.display = tab === "search" ? "block" : "none";
+      document.getElementById("tabPanelAnalytics").style.display = tab === "analytics" ? "block" : "none";
+      document.getElementById("tabBtnReport").classList.toggle("active", tab === "report");
+      document.getElementById("tabBtnSearch").classList.toggle("active", tab === "search");
+      document.getElementById("tabBtnAnalytics").classList.toggle("active", tab === "analytics");
+      if (tab === "analytics" && !analyticsState.loaded) {
+        loadLabourAnalytics(false);
+      }
+    }
+
+    // ==================== TAB 3: LABOUR_REPORT ANALYTICS ====================
+    let analyticsState = {
+      loaded: false,
+      monthCols: [],
+      monthlyTotals: [],
+      kpis: null,
+      districtSummary: [],
+      districts: [],
+      distSortKey: "totalAch",
+      distSortAsc: false,
+      vlePage: 1,
+      vlePageSize: 50,
+      vleTotal: 0,
+      vleSearchTimer: null
+    };
+
+    function fmtNum(n) {
+      return Math.round(n || 0).toLocaleString("en-IN");
+    }
+
+    async function loadLabourAnalytics(forceRefresh) {
+      const statusEl = document.getElementById("analyticsFileStatus");
+      const refreshBtn = document.getElementById("analyticsRefreshBtn");
+      statusEl.textContent = "Loading analytics from Google Sheet (Labour_Report)... Please wait.";
+      if (refreshBtn) refreshBtn.disabled = true;
+      setLoading(true, "Loading Labour Report Analytics...");
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({ action: "getLabourReportSummary" })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Failed to load Labour_Report summary.");
+        }
+
+        analyticsState.loaded = true;
+        analyticsState.monthCols = data.monthCols || [];
+        analyticsState.monthlyTotals = data.monthlyTotals || [];
+        analyticsState.kpis = data.kpis || {};
+        analyticsState.districtSummary = data.districtSummary || [];
+        analyticsState.districts = data.districts || [];
+
+        statusEl.innerHTML =
+          'Synced from <strong>Labour_Report</strong> (' +
+          fmtNum(analyticsState.kpis.totalCscs) + ' CSCs, ' +
+          analyticsState.districtSummary.length + ' Districts, ' +
+          analyticsState.monthCols.length + ' Periods)';
+        document.getElementById("analyticsExportAllBtn").style.display = "inline-block";
+        document.getElementById("analyticsDashboard").style.display = "block";
+
+        populateVleDistrictFilter();
+        renderAnalyticsKpis();
+        renderTopBottomDistricts();
+        renderMonthlyTrend();
+        renderAdskAnalysisTable();
+        renderDistrictSummaryTable();
+        await loadVleDrilldownPage(1);
+      } catch (err) {
+        console.error(err);
+        statusEl.innerHTML = '<span style="color:#dc2626;font-weight:700;">Error: ' + escapeHtml(err.message || String(err)) + '</span>';
+      } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+        setLoading(false);
+      }
+    }
+
+    function renderAnalyticsKpis() {
+      const k = analyticsState.kpis || {};
+      const sortedByAch = [...analyticsState.districtSummary].sort((a, b) => b.totalAch - a.totalAch);
+      const topDist = sortedByAch[0];
+
+      const kpis = [
+        { cls: "", label: "Total Achievement", val: fmtNum(k.totalAch), sub: "Across " + analyticsState.districtSummary.length + " Districts" },
+        { cls: "green", label: "Total CSCs (" + fmtNum(k.totalCscs) + ")", val: fmtNum(k.activeCscs) + " Active", sub: "Active Rate: " + Number(k.activePct || 0).toFixed(1) + "%" },
+        { cls: "amber", label: "Zero-Activity CSCs", val: fmtNum(k.zeroCscs), sub: "Need activation / follow-up" },
+        { cls: "purple", label: "ADSK (MOU Completed)", val: fmtNum(k.adskTotal) + " CSCs", sub: "Achvmnt: " + fmtNum(k.adskAch) + " | Inactive: " + fmtNum(k.adskInactive) },
+        { cls: "rose", label: k.latestMonth ? ("Latest: " + k.latestMonth) : "Top District", val: k.latestMonth ? fmtNum(k.latestTotal) : (topDist ? topDist.district : "-"), sub: topDist ? ("Top: " + topDist.district + " (" + fmtNum(topDist.totalAch) + ")") : "" }
+      ];
+
+      document.getElementById("analyticsKpiGrid").innerHTML = kpis.map(item => `
+        <div class="kpi-card ${item.cls}">
+          <div class="kpi-label">${escapeHtml(item.label)}</div>
+          <div class="kpi-value">${escapeHtml(item.val)}</div>
+          <div class="kpi-sub">${escapeHtml(item.sub)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTopBottomDistricts() {
+      const sorted = [...analyticsState.districtSummary].sort((a, b) => b.totalAch - a.totalAch);
+      const top5 = sorted.slice(0, 5);
+      const bottom5 = sorted.slice(-5).reverse();
+
+      const makeRow = (r, i, isTop) => `
+        <li>
+          <span><strong>${i + 1}. ${escapeHtml(r.district)}</strong> <small style="color:#64748b;">(${fmtNum(r.activeCscs)}/${fmtNum(r.totalCscs)} Active CSCs)</small></span>
+          <span class="badge-pill ${isTop ? 'badge-green' : 'badge-red'}">${fmtNum(r.totalAch)} (${r.activePct.toFixed(1)}%)</span>
+        </li>
+      `;
+      document.getElementById("analyticsTop5List").innerHTML = top5.map((r, i) => makeRow(r, i, true)).join("");
+      document.getElementById("analyticsBottom5List").innerHTML = bottom5.map((r, i) => makeRow(r, i, false)).join("");
+    }
+
+    function renderMonthlyTrend() {
+      const totals = analyticsState.monthlyTotals || [];
+      if (totals.length === 0) {
+        document.getElementById("analyticsMonthBars").innerHTML = "<div style='color:#64748b;font-size:13px;'>No month columns detected.</div>";
+        return;
+      }
+      const maxVal = Math.max(...totals.map(t => t.total), 1);
+      const grand = totals.reduce((a, t) => a + t.total, 0);
+      document.getElementById("analyticsTrendMeta").textContent = "Total across " + totals.length + " periods: " + fmtNum(grand);
+
+      document.getElementById("analyticsMonthBars").innerHTML = totals.map(t => {
+        const h = Math.max(4, Math.round((t.total / maxVal) * 100));
+        return `
+          <div class="month-bar-col">
+            <div class="month-bar-val">${fmtNum(t.total)}</div>
+            <div class="month-bar-track" title="${escapeHtml(t.label)}: ${fmtNum(t.total)}">
+              <div class="month-bar-fill" style="height:${h}%;"></div>
+            </div>
+            <div class="month-bar-lbl">${escapeHtml(t.label)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdskAnalysisTable() {
+      const rows = analyticsState.districtSummary || [];
+      document.getElementById("analyticsAdskTbody").innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(r.district)}</strong></td>
+          <td>${fmtNum(r.totalCscs)}</td>
+          <td>${fmtNum(r.adskCount)}</td>
+          <td><span class="badge-pill badge-green">${fmtNum(r.adskActive)}</span></td>
+          <td><span class="badge-pill ${r.adskInactive > 0 ? 'badge-red' : 'badge-blue'}">${fmtNum(r.adskInactive)}</span></td>
+          <td><strong>${fmtNum(r.adskAch)}</strong></td>
+          <td>${fmtNum(r.nonAdskCount)}</td>
+          <td>${fmtNum(r.nonAdskAch)}</td>
+          <td>${Number(r.adskSharePct || 0).toFixed(1)}%</td>
+        </tr>
+      `).join("");
+    }
+
+    function sortDistrictSummary(key) {
+      if (analyticsState.distSortKey === key) {
+        analyticsState.distSortAsc = !analyticsState.distSortAsc;
+      } else {
+        analyticsState.distSortKey = key;
+        analyticsState.distSortAsc = key === "district";
+      }
+      renderDistrictSummaryTable();
+    }
+
+    function renderDistrictSummaryTable() {
+      const q = (document.getElementById("analyticsDistSearch").value || "").trim().toLowerCase();
+      const mCols = analyticsState.monthCols || [];
+      document.getElementById("analyticsDistThead").innerHTML = `<tr>
+        <th>S.No</th>
+        <th onclick="sortDistrictSummary('district')">District ⇅</th>
+        <th onclick="sortDistrictSummary('totalCscs')">Total CSCs ⇅</th>
+        <th onclick="sortDistrictSummary('activeCscs')">Active CSCs ⇅</th>
+        <th onclick="sortDistrictSummary('zeroCscs')">Zero CSCs ⇅</th>
+        <th onclick="sortDistrictSummary('activePct')">Active % ⇅</th>
+        ${mCols.map(m => `<th>${escapeHtml(m)}</th>`).join("")}
+        <th onclick="sortDistrictSummary('totalAch')">Total Achvmnt ⇅</th>
+      </tr>`;
+
+      let list = analyticsState.districtSummary.filter(r => !q || r.district.toLowerCase().includes(q));
+      const sk = analyticsState.distSortKey;
+      const dir = analyticsState.distSortAsc ? 1 : -1;
+      list.sort((a, b) => {
+        if (sk === "district") return a.district.localeCompare(b.district) * dir;
+        return ((a[sk] || 0) - (b[sk] || 0)) * dir;
+      });
+
+      document.getElementById("analyticsDistTbody").innerHTML = list.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.district)}</strong></td>
+          <td>${fmtNum(r.totalCscs)}</td>
+          <td>${fmtNum(r.activeCscs)}</td>
+          <td>${fmtNum(r.zeroCscs)}</td>
+          <td>
+            <div class="prog-wrap">
+              <div class="prog-bg"><div class="prog-fill" style="width:${Math.min(100, Math.round(r.activePct))}%"></div></div>
+              <span><strong>${Number(r.activePct || 0).toFixed(1)}%</strong></span>
+            </div>
+          </td>
+          ${mCols.map(m => `<td>${fmtNum(r.months[m] || 0)}</td>`).join("")}
+          <td><strong>${fmtNum(r.totalAch)}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function populateVleDistrictFilter() {
+      const sel = document.getElementById("analyticsVleDistFilter");
+      const dists = analyticsState.districts || [];
+      sel.innerHTML = '<option value="">All Districts (' + dists.length + ')</option>' +
+        dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+    }
+
+    function debouncedVleSearch() {
+      clearTimeout(analyticsState.vleSearchTimer);
+      analyticsState.vleSearchTimer = setTimeout(() => loadVleDrilldownPage(1), 350);
+    }
+
+    async function loadVleDrilldownPage(page) {
+      analyticsState.vlePage = Math.max(1, page || 1);
+      const offset = (analyticsState.vlePage - 1) * analyticsState.vlePageSize;
+      const district = document.getElementById("analyticsVleDistFilter").value;
+      const segment = document.getElementById("analyticsVleSegFilter").value;
+      const search = (document.getElementById("analyticsVleSearch").value || "").trim();
+
+      const tbody = document.getElementById("analyticsVleTbody");
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;padding:18px;">Loading CSC records...</td></tr>';
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({
+            action: "getLabourReportDrilldown",
+            district,
+            segment,
+            search,
+            offset,
+            limit: analyticsState.vlePageSize
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Failed to load CSC drilldown.");
+        }
+
+        const mCols = data.monthCols || analyticsState.monthCols || [];
+        const items = data.items || [];
+        analyticsState.vleTotal = data.total || 0;
+        const totalPages = Math.max(1, Math.ceil(analyticsState.vleTotal / analyticsState.vlePageSize));
+
+        document.getElementById("analyticsVleThead").innerHTML = `<tr>
+          <th>S.No</th>
+          <th>CSC ID</th>
+          <th>District</th>
+          <th>Block</th>
+          <th>VLE Name</th>
+          <th>ADSK</th>
+          ${mCols.map(m => `<th>${escapeHtml(m)}</th>`).join("")}
+          <th>Total</th>
+          <th>Status</th>
+        </tr>`;
+
+        tbody.innerHTML = items.length === 0
+          ? `<tr><td colspan="${8 + mCols.length}" style="text-align:center;color:#64748b;padding:18px;">No matching CSC records found.</td></tr>`
+          : items.map((r, idx) => `
+            <tr>
+              <td>${offset + idx + 1}</td>
+              <td><strong>${escapeHtml(r.cscId)}</strong></td>
+              <td>${escapeHtml(r.districtRaw || r.district)}</td>
+              <td>${escapeHtml(r.block)}</td>
+              <td>${escapeHtml(r.operator)}</td>
+              <td><span class="badge-pill ${r.isAdsk ? 'badge-blue' : 'badge-amber'}">${escapeHtml(r.adskType)}</span></td>
+              ${mCols.map(m => `<td>${fmtNum((r.months && r.months[m]) || 0)}</td>`).join("")}
+              <td><strong>${fmtNum(r.total)}</strong></td>
+              <td>${r.isInactive ? '<span class="badge-pill badge-red">ADSK Inactive</span>' : (r.total > 0 ? '<span class="badge-pill badge-green">Active</span>' : '<span class="badge-pill badge-amber">Zero</span>')}</td>
+            </tr>
+          `).join("");
+
+        document.getElementById("analyticsVleCountInfo").innerHTML =
+          `Showing <strong>${fmtNum(analyticsState.vleTotal)}</strong> matching CSCs | Combined Achievement: <strong>${fmtNum(data.combinedTotal)}</strong>`;
+        document.getElementById("analyticsVlePageInfo").textContent =
+          `Page ${analyticsState.vlePage} of ${totalPages}`;
+        document.getElementById("analyticsVlePrevBtn").disabled = analyticsState.vlePage <= 1;
+        document.getElementById("analyticsVleNextBtn").disabled = analyticsState.vlePage >= totalPages;
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#dc2626;padding:18px;">${escapeHtml(err.message || String(err))}</td></tr>`;
+      }
+    }
+
+    function changeVlePage(delta) {
+      loadVleDrilldownPage(analyticsState.vlePage + delta);
+    }
+
+    function exportAnalyticsSummaryExcel() {
+      if (!analyticsState.districtSummary.length || typeof XLSX === "undefined") return;
+      const rows = analyticsState.districtSummary.map((r, i) => {
+        const obj = {
+          "S.No": i + 1,
+          "District": r.district,
+          "Total CSCs": r.totalCscs,
+          "Active CSCs": r.activeCscs,
+          "Zero CSCs": r.zeroCscs,
+          "Active %": Number((r.activePct || 0).toFixed(2))
+        };
+        analyticsState.monthCols.forEach(m => { obj[m] = r.months[m] || 0; });
+        obj["Total Achvmnt"] = r.totalAch;
+        return obj;
+      });
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "District Summary");
+      const adskRows = analyticsState.districtSummary.map((r, i) => ({
+        "S.No": i + 1,
+        "District": r.district,
+        "Total CSCs": r.totalCscs,
+        "ADSK (MOU)": r.adskCount,
+        "ADSK Active": r.adskActive,
+        "ADSK Inactive": r.adskInactive,
+        "ADSK Achvmnt": r.adskAch,
+        "Non-ADSK": r.nonAdskCount,
+        "Non-ADSK Achvmnt": r.nonAdskAch,
+        "ADSK Share %": Number((r.adskSharePct || 0).toFixed(2))
+      }));
+      const wsAdsk = XLSX.utils.json_to_sheet(adskRows);
+      XLSX.utils.book_append_sheet(wb, wsAdsk, "ADSK Analysis");
+      XLSX.writeFile(wb, "Labour_Report_District_Summary.xlsx");
+    }
+
+    async function exportFilteredVleExcel() {
+      if (typeof XLSX === "undefined") return;
+      const district = document.getElementById("analyticsVleDistFilter").value;
+      const segment = document.getElementById("analyticsVleSegFilter").value;
+      const search = (document.getElementById("analyticsVleSearch").value || "").trim();
+      setLoading(true, "Preparing Filtered CSC Export...");
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({
+            action: "getLabourReportDrilldown",
+            district,
+            segment,
+            search,
+            offset: 0,
+            limit: 5000
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || "Export failed");
+        const items = data.items || [];
+        if (!items.length) { alert("No matching records to export."); return; }
+        const mCols = data.monthCols || analyticsState.monthCols || [];
+        const rows = items.map((r, i) => {
+          const obj = {
+            "S.No": i + 1,
+            "CSC ID": r.cscId,
+            "District": r.districtRaw || r.district,
+            "Block": r.block,
+            "GP": r.gp,
+            "VLE Name": r.operator,
+            "ADSK": r.adskType,
+            "ADSK Inactive": r.isInactive ? "Inactive" : ""
+          };
+          mCols.forEach(m => { obj[m] = (r.months && r.months[m]) || 0; });
+          obj["Total"] = r.total;
+          return obj;
+        });
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Filtered CSCs");
+        XLSX.writeFile(wb, "Labour_Report_Filtered_CSCs.xlsx");
+      } catch (err) {
+        alert("Export error: " + (err.message || err));
+      } finally {
+        setLoading(false);
+      }
     }
 
     const searchCscInput = document.getElementById("searchCscId");
