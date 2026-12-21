@@ -290,55 +290,119 @@
       color: #000000 !important; background-color: #f4f4f4 !important;
     }
 
-    /* Tab 3: Excel Analytics Report */
+    /* Tab 1: Labour eKYC Performance & Analytics */
     .analytics-upload-box {
-      border: 2px dashed #93c5fd;
-      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid #1d4ed8;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.08);
     }
-    .analytics-upload-box.dragover {
-      border-color: #1d4ed8;
-      background: #eff6ff;
+    .btn-action-blue {
+      background: #1d4ed8 !important;
+      color: #ffffff !important;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
     }
+    .btn-action-blue:hover { background: #1e40af !important; transform: translateY(-1px); }
+    .btn-action-green {
+      background: #15803d !important;
+      color: #ffffff !important;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-action-green:hover { background: #166534 !important; transform: translateY(-1px); }
+    .btn-action-purple {
+      background: #6d28d9 !important;
+      color: #ffffff !important;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-action-purple:hover { background: #5b21b6 !important; transform: translateY(-1px); }
     .analytics-section {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
     .analytics-section-title {
-      margin: 0 0 12px 0;
+      margin: 0 0 14px 0;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
+    }
+    .ai-guidance-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1.5px solid #818cf8;
+      border-left: 5px solid #4f46e5;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.1);
+    }
+    .ai-guidance-body {
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1e293b;
+      white-space: pre-wrap;
+    }
+    .dm-own-row td {
+      background: #eff6ff !important;
+      font-weight: 700;
+      border-top: 1.5px solid #93c5fd;
+      border-bottom: 1.5px solid #93c5fd;
     }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
       margin-bottom: 18px;
     }
     .kpi-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       border-top: 4px solid #1d4ed8;
       border-radius: 10px;
       padding: 14px 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
     .kpi-card.green { border-top-color: #16a34a; }
     .kpi-card.amber { border-top-color: #d97706; }
@@ -497,12 +561,168 @@
     </div>
 
     <div class="report-tabs" role="tablist">
-      <button type="button" id="tabBtnReport" class="report-tab-btn active" onclick="switchReportTab('report')">📊 All Records Report</button>
-      <button type="button" id="tabBtnSearch" class="report-tab-btn" onclick="switchReportTab('search')">🔍 Search CSC ID for Whitelist</button>
-      <button type="button" id="tabBtnAnalytics" class="report-tab-btn" onclick="switchReportTab('analytics')">📈 Labour Report Analytics</button>
+      <button type="button" id="tabBtnAnalytics" class="report-tab-btn active" onclick="switchReportTab('analytics')">📈 Labour eKYC Report</button>
+      <button type="button" id="tabBtnReport" class="report-tab-btn" onclick="switchReportTab('report')">📊 All CSC ID Whitelisting Status</button>
+      <button type="button" id="tabBtnSearch" class="report-tab-btn" onclick="switchReportTab('search')">🔍 Individual CSC ID Search</button>
     </div>
 
-    <div id="tabPanelReport">
+    <div id="tabPanelAnalytics" style="display:block;">
+      <div class="analytics-upload-box">
+        <div>
+          <h3 style="margin:0 0 4px 0; font-size:18px; font-weight:800; color:#0f172a;">Labour eKYC Performance &amp; Analytics Report</h3>
+          <div style="font-size:13px; color:#334155;" id="analyticsFileStatus">Loading Statewide &amp; District Performance Analytics...</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="analyticsRefreshBtn" class="btn-action-blue" onclick="loadLabourAnalytics(true)">🔄 Refresh Report</button>
+          <button type="button" id="analyticsExportAllBtn" class="btn-action-green" style="display:none;" onclick="exportAnalyticsSummaryExcel()">⬇ Export District Summary</button>
+        </div>
+      </div>
+
+      <div id="analyticsDashboard" style="display:none;">
+        <!-- 1. KPI Cards (Statewide Summary) -->
+        <div class="kpi-grid" id="analyticsKpiGrid"></div>
+
+        <!-- 2. Top 5 vs Bottom 5 Districts -->
+        <div class="dual-grid">
+          <div class="analytics-section" style="margin-bottom:0;">
+            <div class="analytics-section-title" id="analyticsTop5Title">🏆 Top 5 Performing Districts</div>
+            <ul class="rank-list" id="analyticsTop5List"></ul>
+          </div>
+          <div class="analytics-section" style="margin-bottom:0;">
+            <div class="analytics-section-title" id="analyticsBottom5Title">⚠️ Bottom 5 Districts (Need Focus)</div>
+            <ul class="rank-list" id="analyticsBottom5List"></ul>
+          </div>
+        </div>
+
+        <!-- 3. Monthly Trend -->
+        <div class="analytics-section" style="margin-top:18px;">
+          <div class="analytics-section-title">
+            <span>📅 Month-wise Achievement Trend (Statewide)</span>
+            <span id="analyticsTrendMeta" style="font-size:12px; font-weight:600; color:#475569;"></span>
+          </div>
+          <div class="month-bars" id="analyticsMonthBars"></div>
+        </div>
+
+        <!-- 4. Full District Summary Report (Statewide) -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span>📊 District-wise Target vs Achievement Summary</span>
+            <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:7px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+          <div class="analytics-table-wrap">
+            <table id="analyticsDistTable">
+              <thead id="analyticsDistThead"></thead>
+              <tbody id="analyticsDistTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. ADSK vs Non-ADSK Breakdown (Statewide) -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis</span>
+            <span style="font-size:12px; font-weight:600; color:#475569;">Statewide Distribution</span>
+          </div>
+          <div class="analytics-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>District</th>
+                  <th>Total CSCs</th>
+                  <th>ADSK (MOU)</th>
+                  <th>ADSK Active</th>
+                  <th>ADSK Achvmnt</th>
+                  <th>Non-ADSK</th>
+                  <th>Non-ADSK Achvmnt</th>
+                  <th>ADSK Share %</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsAdskTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. AI District Performance Advisor & Field Guidance -->
+        <div class="ai-guidance-box">
+          <div class="analytics-section-title" style="border-bottom-color:#c7d2fe;">
+            <span>🤖 AI District Performance Advisor &amp; Field Guidance</span>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span id="aiSourceBadge" class="badge-pill badge-blue">Analyzing...</span>
+              <select id="aiFocusDistSelect" onchange="onFocusDistrictChange()" style="padding:7px 10px; border:1.5px solid #818cf8; border-radius:8px; font-size:13px; font-weight:600; background:#fff;">
+                <option value="ALL STATE">All State Overview</option>
+              </select>
+              <button type="button" id="aiRefreshBtn" class="btn-action-purple" onclick="loadAiDistrictGuidance()">✨ Refresh AI Guidance</button>
+            </div>
+          </div>
+          <div id="aiGuidanceBody" class="ai-guidance-body">AI Advisor aapke report ka vishleshan kar raha hai...</div>
+        </div>
+
+        <!-- 7. Block-wise Field Performance Monitor -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span id="blockMonitorTitle">📍 Block-wise Field Performance Monitor</span>
+            <span style="font-size:12px; font-weight:600; color:#475569;">Lagging blocks par turant dhyan dein</span>
+          </div>
+          <div class="analytics-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Block</th>
+                  <th>Total CSCs</th>
+                  <th>Active CSCs</th>
+                  <th>Zero CSCs</th>
+                  <th>Active %</th>
+                  <th>ADSK CSCs</th>
+                  <th>Latest Period</th>
+                  <th>Total Achvmnt</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsBlockTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8. CSC / VLE Performance Drilldown (DM locked to own district) -->
+        <div class="analytics-section">
+          <div class="analytics-section-title">
+            <span id="vleDrilldownTitle">🔎 CSC / VLE Performance Drilldown</span>
+            <button type="button" class="btn-action-green" style="padding:8px 14px; font-size:12.5px;" onclick="exportFilteredVleExcel()">⬇ Export Filtered CSCs</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <select id="analyticsVleDistFilter" onchange="loadVleDrilldownPage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600;">
+              <option value="">All Districts</option>
+            </select>
+            <select id="analyticsVleSegFilter" onchange="loadVleDrilldownPage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;">
+              <option value="all">All Segments</option>
+              <option value="zero">Zero Activity (0) — Priority Follow-up</option>
+              <option value="active">Active (1 - 99)</option>
+              <option value="top100">Top Performers (100+)</option>
+              <option value="adsk">ADSK (MOU Completed)</option>
+              <option value="non_adsk">Non-ADSK</option>
+            </select>
+            <input type="text" id="analyticsVleSearch" placeholder="Search CSC ID / VLE / Block..." oninput="debouncedVleSearch()" style="flex:1; min-width:200px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+          <div id="analyticsVleCountInfo" style="font-size:13px; color:#334155; margin-bottom:8px;"></div>
+          <div class="analytics-table-wrap">
+            <table>
+              <thead id="analyticsVleThead"></thead>
+              <tbody id="analyticsVleTbody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
+            <span id="analyticsVlePageInfo" style="font-weight:600; color:#334155;"></span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-secondary" id="analyticsVlePrevBtn" onclick="changeVlePage(-1)">◀ Prev</button>
+              <button type="button" class="btn-secondary" id="analyticsVleNextBtn" onclick="changeVlePage(1)">Next ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tabPanelReport" style="display:none;">
     <div class="card">
       <div class="toolbar">
         <div class="filter-group">
@@ -584,123 +804,6 @@
         <div id="searchResult"></div>
       </div>
     </div>
-
-    <div id="tabPanelAnalytics" style="display:none;">
-      <div class="analytics-upload-box">
-        <div>
-          <h3 style="margin:0 0 4px 0; font-size:17px; color:#0f172a;">Labour eKYC Overall Analytics (Google Sheet: Labour_Report)</h3>
-          <div style="font-size:13px; color:#475569;" id="analyticsFileStatus">Click Refresh or wait while data loads automatically from Labour_Report sheet...</div>
-        </div>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button type="button" id="analyticsRefreshBtn" class="btn-primary" onclick="loadLabourAnalytics(true)">🔄 Refresh Report</button>
-          <button type="button" id="analyticsExportAllBtn" class="btn-success" style="display:none;" onclick="exportAnalyticsSummaryExcel()">⬇ Export District Summary</button>
-        </div>
-      </div>
-
-      <div id="analyticsDashboard" style="display:none;">
-        <!-- 1. KPI Cards -->
-        <div class="kpi-grid" id="analyticsKpiGrid"></div>
-
-        <!-- 2. Top 5 vs Bottom 5 Districts -->
-        <div class="dual-grid">
-          <div class="analytics-section" style="margin-bottom:0;">
-            <div class="analytics-section-title">🏆 Top 5 Performing Districts (by Total Achvmnt)</div>
-            <ul class="rank-list" id="analyticsTop5List"></ul>
-          </div>
-          <div class="analytics-section" style="margin-bottom:0;">
-            <div class="analytics-section-title">⚠️ Bottom 5 Districts (Need Focus)</div>
-            <ul class="rank-list" id="analyticsBottom5List"></ul>
-          </div>
-        </div>
-
-        <!-- 3. Monthly Trend -->
-        <div class="analytics-section" style="margin-top:18px;">
-          <div class="analytics-section-title">
-            <span>📅 Month-wise Achievement Trend</span>
-            <span id="analyticsTrendMeta" style="font-size:12px; font-weight:500; color:#64748b;"></span>
-          </div>
-          <div class="month-bars" id="analyticsMonthBars"></div>
-        </div>
-
-        <!-- 4. ADSK vs Non-ADSK & Inactive ADSK Breakdown -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK & Inactive Analysis</span>
-            <span style="font-size:12px; font-weight:500; color:#64748b;">Auto-computed from Labour_Report</span>
-          </div>
-          <div class="analytics-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>S.No</th>
-                  <th>District</th>
-                  <th>Total CSCs</th>
-                  <th>ADSK (MOU)</th>
-                  <th>ADSK Active</th>
-                  <th>ADSK Inactive</th>
-                  <th>ADSK Achvmnt</th>
-                  <th>Non-ADSK</th>
-                  <th>Non-ADSK Achvmnt</th>
-                  <th>ADSK Share %</th>
-                </tr>
-              </thead>
-              <tbody id="analyticsAdskTbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 5. Full District Summary Report -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span>📊 District-wise Performance Summary Report</span>
-            <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;" />
-          </div>
-          <div class="analytics-table-wrap">
-            <table id="analyticsDistTable">
-              <thead id="analyticsDistThead"></thead>
-              <tbody id="analyticsDistTbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 6. CSC / VLE Performance Drilldown -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span>🔎 CSC / VLE Performance Drilldown</span>
-            <button type="button" class="btn-success" style="padding:6px 12px; font-size:12px;" onclick="exportFilteredVleExcel()">⬇ Export Filtered CSCs</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <select id="analyticsVleDistFilter" onchange="loadVleDrilldownPage(1)" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;">
-              <option value="">All Districts</option>
-            </select>
-            <select id="analyticsVleSegFilter" onchange="loadVleDrilldownPage(1)" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;">
-              <option value="all">All Segments</option>
-              <option value="top100">Top Performers (100+)</option>
-              <option value="active">Active (1 - 99)</option>
-              <option value="zero">Zero Activity (0)</option>
-              <option value="adsk_inactive">ADSK Inactive</option>
-              <option value="adsk">ADSK (MOU Completed)</option>
-              <option value="non_adsk">Non-ADSK</option>
-            </select>
-            <input type="text" id="analyticsVleSearch" placeholder="Search CSC ID / VLE / Block..." oninput="debouncedVleSearch()" style="flex:1; min-width:200px; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;" />
-          </div>
-          <div id="analyticsVleCountInfo" style="font-size:12.5px; color:#475569; margin-bottom:8px;"></div>
-          <div class="analytics-table-wrap">
-            <table>
-              <thead id="analyticsVleThead"></thead>
-              <tbody id="analyticsVleTbody"></tbody>
-            </table>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:13px;">
-            <span id="analyticsVlePageInfo"></span>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn-secondary" id="analyticsVlePrevBtn" onclick="changeVlePage(-1)">◀ Prev</button>
-              <button type="button" class="btn-secondary" id="analyticsVleNextBtn" onclick="changeVlePage(1)">Next ▶</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div id="loadingPopup">
@@ -719,27 +822,37 @@
     let totalRecords = 0;
     let totalPages = 1;
 
+    let whitelistLoaded = false;
+
     function switchReportTab(tab) {
+      document.getElementById("tabPanelAnalytics").style.display = tab === "analytics" ? "block" : "none";
       document.getElementById("tabPanelReport").style.display = tab === "report" ? "block" : "none";
       document.getElementById("tabPanelSearch").style.display = tab === "search" ? "block" : "none";
-      document.getElementById("tabPanelAnalytics").style.display = tab === "analytics" ? "block" : "none";
+      document.getElementById("tabBtnAnalytics").classList.toggle("active", tab === "analytics");
       document.getElementById("tabBtnReport").classList.toggle("active", tab === "report");
       document.getElementById("tabBtnSearch").classList.toggle("active", tab === "search");
-      document.getElementById("tabBtnAnalytics").classList.toggle("active", tab === "analytics");
+
       if (tab === "analytics" && !analyticsState.loaded) {
         loadLabourAnalytics(false);
+      } else if (tab === "report" && !whitelistLoaded) {
+        whitelistLoaded = true;
+        loadData();
       }
     }
 
-    // ==================== TAB 3: LABOUR_REPORT ANALYTICS ====================
+    // ==================== TAB 1: LABOUR EKYC PERFORMANCE & ANALYTICS ====================
     let analyticsState = {
       loaded: false,
+      isDm: false,
+      userDistrict: "",
+      hasTargets: false,
       monthCols: [],
       monthlyTotals: [],
       kpis: null,
       districtSummary: [],
+      blockSummaryByDist: {},
       districts: [],
-      distSortKey: "totalAch",
+      distSortKey: "targetPct",
       distSortAsc: false,
       vlePage: 1,
       vlePageSize: 50,
@@ -754,9 +867,9 @@
     async function loadLabourAnalytics(forceRefresh) {
       const statusEl = document.getElementById("analyticsFileStatus");
       const refreshBtn = document.getElementById("analyticsRefreshBtn");
-      statusEl.textContent = "Loading analytics from Google Sheet (Labour_Report)... Please wait.";
+      statusEl.textContent = "Loading Statewide & District Performance Analytics...";
       if (refreshBtn) refreshBtn.disabled = true;
-      setLoading(true, "Loading Labour Report Analytics...");
+      setLoading(true, "Loading Labour eKYC Report...");
 
       try {
         const res = await fetch(WORKER_URL, {
@@ -766,30 +879,46 @@
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
-          throw new Error(data.error || "Failed to load Labour_Report summary.");
+          throw new Error(data.error || "Failed to load Labour eKYC Report.");
         }
 
         analyticsState.loaded = true;
+        analyticsState.isDm = Boolean(data.isDm);
+        analyticsState.userDistrict = String(data.userDistrict || "").trim().toUpperCase();
+        analyticsState.hasTargets = Boolean(data.hasTargets);
         analyticsState.monthCols = data.monthCols || [];
         analyticsState.monthlyTotals = data.monthlyTotals || [];
         analyticsState.kpis = data.kpis || {};
         analyticsState.districtSummary = data.districtSummary || [];
+        analyticsState.blockSummaryByDist = data.blockSummaryByDist || {};
         analyticsState.districts = data.districts || [];
+        analyticsState.distSortKey = analyticsState.hasTargets ? "targetPct" : "totalAch";
+
+        const scopeLabel = analyticsState.isDm && analyticsState.userDistrict
+          ? `DM Mode (${analyticsState.userDistrict})`
+          : `Statewide View (${analyticsState.districtSummary.length} Districts)`;
 
         statusEl.innerHTML =
-          'Synced from <strong>Labour_Report</strong> (' +
-          fmtNum(analyticsState.kpis.totalCscs) + ' CSCs, ' +
-          analyticsState.districtSummary.length + ' Districts, ' +
-          analyticsState.monthCols.length + ' Periods)';
+          `<strong>${escapeHtml(scopeLabel)}</strong> &bull; ${fmtNum(analyticsState.kpis.totalCscs)} CSCs &bull; ${analyticsState.monthCols.length} Reporting Periods`;
+
+        const totalBadge = document.getElementById("totalBadge");
+        if (totalBadge && document.getElementById("tabPanelAnalytics").style.display !== "none") {
+          totalBadge.textContent = analyticsState.isDm && analyticsState.userDistrict
+            ? `District: ${analyticsState.userDistrict}`
+            : `Total CSCs: ${fmtNum(analyticsState.kpis.totalCscs)}`;
+        }
+
         document.getElementById("analyticsExportAllBtn").style.display = "inline-block";
         document.getElementById("analyticsDashboard").style.display = "block";
 
-        populateVleDistrictFilter();
+        populateFocusAndVleFilters();
         renderAnalyticsKpis();
         renderTopBottomDistricts();
         renderMonthlyTrend();
-        renderAdskAnalysisTable();
         renderDistrictSummaryTable();
+        renderAdskAnalysisTable();
+        renderBlockMonitor();
+        loadAiDistrictGuidance();
         await loadVleDrilldownPage(1);
       } catch (err) {
         console.error(err);
@@ -802,15 +931,20 @@
 
     function renderAnalyticsKpis() {
       const k = analyticsState.kpis || {};
-      const sortedByAch = [...analyticsState.districtSummary].sort((a, b) => b.totalAch - a.totalAch);
-      const topDist = sortedByAch[0];
+      const hasTargets = analyticsState.hasTargets;
+      const sorted = [...analyticsState.districtSummary];
+      const topDist = sorted[0];
 
       const kpis = [
-        { cls: "", label: "Total Achievement", val: fmtNum(k.totalAch), sub: "Across " + analyticsState.districtSummary.length + " Districts" },
-        { cls: "green", label: "Total CSCs (" + fmtNum(k.totalCscs) + ")", val: fmtNum(k.activeCscs) + " Active", sub: "Active Rate: " + Number(k.activePct || 0).toFixed(1) + "%" },
-        { cls: "amber", label: "Zero-Activity CSCs", val: fmtNum(k.zeroCscs), sub: "Need activation / follow-up" },
-        { cls: "purple", label: "ADSK (MOU Completed)", val: fmtNum(k.adskTotal) + " CSCs", sub: "Achvmnt: " + fmtNum(k.adskAch) + " | Inactive: " + fmtNum(k.adskInactive) },
-        { cls: "rose", label: k.latestMonth ? ("Latest: " + k.latestMonth) : "Top District", val: k.latestMonth ? fmtNum(k.latestTotal) : (topDist ? topDist.district : "-"), sub: topDist ? ("Top: " + topDist.district + " (" + fmtNum(topDist.totalAch) + ")") : "" }
+        hasTargets
+          ? { cls: "", label: "State Total Target", val: fmtNum(k.totalTarget), sub: `Overall Target Achvmnt: ${Number(k.overallTargetPct || 0).toFixed(1)}%` }
+          : { cls: "", label: "Total Achievement", val: fmtNum(k.totalAch), sub: `Across ${analyticsState.districtSummary.length} Districts` },
+        hasTargets
+          ? { cls: "green", label: "Total Achievement", val: fmtNum(k.totalAch), sub: `Pending Target: ${fmtNum(k.totalPending)}` }
+          : { cls: "green", label: "Active CSCs", val: `${fmtNum(k.activeCscs)} / ${fmtNum(k.totalCscs)}`, sub: `Active Rate: ${Number(k.activePct || 0).toFixed(1)}%` },
+        { cls: "amber", label: `CSC Activity (${fmtNum(k.totalCscs)})`, val: `${fmtNum(k.activeCscs)} Active`, sub: `Active: ${Number(k.activePct || 0).toFixed(1)}% | Zero: ${fmtNum(k.zeroCscs)}` },
+        { cls: "purple", label: "ADSK (MOU Completed)", val: `${fmtNum(k.adskTotal)} CSCs`, sub: `Achvmnt: ${fmtNum(k.adskAch)} (${k.totalAch > 0 ? ((k.adskAch / k.totalAch) * 100).toFixed(1) : "0.0"}%)` },
+        { cls: "rose", label: k.latestMonth ? `Latest: ${k.latestMonth}` : "Top District", val: k.latestMonth ? fmtNum(k.latestTotal) : (topDist ? topDist.district : "-"), sub: topDist ? `Top: ${topDist.district} (${hasTargets ? Number(topDist.targetPct || 0).toFixed(1) + "%" : fmtNum(topDist.totalAch)})` : "" }
       ];
 
       document.getElementById("analyticsKpiGrid").innerHTML = kpis.map(item => `
@@ -823,16 +957,32 @@
     }
 
     function renderTopBottomDistricts() {
-      const sorted = [...analyticsState.districtSummary].sort((a, b) => b.totalAch - a.totalAch);
+      const hasTargets = analyticsState.hasTargets;
+      const sorted = [...analyticsState.districtSummary].sort((a, b) =>
+        hasTargets ? (b.targetPct - a.targetPct) : (b.activePct - a.activePct)
+      );
       const top5 = sorted.slice(0, 5);
       const bottom5 = sorted.slice(-5).reverse();
 
-      const makeRow = (r, i, isTop) => `
-        <li>
-          <span><strong>${i + 1}. ${escapeHtml(r.district)}</strong> <small style="color:#64748b;">(${fmtNum(r.activeCscs)}/${fmtNum(r.totalCscs)} Active CSCs)</small></span>
-          <span class="badge-pill ${isTop ? 'badge-green' : 'badge-red'}">${fmtNum(r.totalAch)} (${r.activePct.toFixed(1)}%)</span>
-        </li>
-      `;
+      document.getElementById("analyticsTop5Title").textContent = hasTargets
+        ? "🏆 Top 5 Districts (Target % & Active CSC %)"
+        : "🏆 Top 5 Districts (by Active CSC %)";
+      document.getElementById("analyticsBottom5Title").textContent = hasTargets
+        ? "⚠️ Bottom 5 Districts (Need Focus)"
+        : "⚠️ Bottom 5 Districts (by Active CSC %)";
+
+      const makeRow = (r, i, isTop) => {
+        const isOwn = analyticsState.isDm && r.district === analyticsState.userDistrict;
+        const badgeText = hasTargets && r.target > 0
+          ? `Target: ${r.targetPct.toFixed(1)}% | CSC: ${r.activePct.toFixed(0)}%`
+          : `CSC Active: ${r.activePct.toFixed(1)}%`;
+        return `
+          <li style="${isOwn ? 'background:#eff6ff;border-radius:6px;' : ''}">
+            <span><strong>${i + 1}. ${escapeHtml(r.district)}${isOwn ? ' (Your District)' : ''}</strong> <small style="color:#64748b;">(${fmtNum(r.totalAch)}${r.target > 0 ? ' / ' + fmtNum(r.target) : ''})</small></span>
+            <span class="badge-pill ${isTop ? 'badge-green' : 'badge-red'}">${badgeText}</span>
+          </li>
+        `;
+      };
       document.getElementById("analyticsTop5List").innerHTML = top5.map((r, i) => makeRow(r, i, true)).join("");
       document.getElementById("analyticsBottom5List").innerHTML = bottom5.map((r, i) => makeRow(r, i, false)).join("");
     }
@@ -845,7 +995,7 @@
       }
       const maxVal = Math.max(...totals.map(t => t.total), 1);
       const grand = totals.reduce((a, t) => a + t.total, 0);
-      document.getElementById("analyticsTrendMeta").textContent = "Total across " + totals.length + " periods: " + fmtNum(grand);
+      document.getElementById("analyticsTrendMeta").textContent = `Total across ${totals.length} periods: ${fmtNum(grand)}`;
 
       document.getElementById("analyticsMonthBars").innerHTML = totals.map(t => {
         const h = Math.max(4, Math.round((t.total / maxVal) * 100));
@@ -861,24 +1011,6 @@
       }).join("");
     }
 
-    function renderAdskAnalysisTable() {
-      const rows = analyticsState.districtSummary || [];
-      document.getElementById("analyticsAdskTbody").innerHTML = rows.map((r, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${escapeHtml(r.district)}</strong></td>
-          <td>${fmtNum(r.totalCscs)}</td>
-          <td>${fmtNum(r.adskCount)}</td>
-          <td><span class="badge-pill badge-green">${fmtNum(r.adskActive)}</span></td>
-          <td><span class="badge-pill ${r.adskInactive > 0 ? 'badge-red' : 'badge-blue'}">${fmtNum(r.adskInactive)}</span></td>
-          <td><strong>${fmtNum(r.adskAch)}</strong></td>
-          <td>${fmtNum(r.nonAdskCount)}</td>
-          <td>${fmtNum(r.nonAdskAch)}</td>
-          <td>${Number(r.adskSharePct || 0).toFixed(1)}%</td>
-        </tr>
-      `).join("");
-    }
-
     function sortDistrictSummary(key) {
       if (analyticsState.distSortKey === key) {
         analyticsState.distSortAsc = !analyticsState.distSortAsc;
@@ -892,15 +1024,19 @@
     function renderDistrictSummaryTable() {
       const q = (document.getElementById("analyticsDistSearch").value || "").trim().toLowerCase();
       const mCols = analyticsState.monthCols || [];
+      const hasTargets = analyticsState.hasTargets;
+
       document.getElementById("analyticsDistThead").innerHTML = `<tr>
         <th>S.No</th>
         <th onclick="sortDistrictSummary('district')">District ⇅</th>
+        ${hasTargets ? `<th onclick="sortDistrictSummary('target')">Target ⇅</th>` : ""}
         <th onclick="sortDistrictSummary('totalCscs')">Total CSCs ⇅</th>
         <th onclick="sortDistrictSummary('activeCscs')">Active CSCs ⇅</th>
         <th onclick="sortDistrictSummary('zeroCscs')">Zero CSCs ⇅</th>
         <th onclick="sortDistrictSummary('activePct')">Active % ⇅</th>
         ${mCols.map(m => `<th>${escapeHtml(m)}</th>`).join("")}
         <th onclick="sortDistrictSummary('totalAch')">Total Achvmnt ⇅</th>
+        ${hasTargets ? `<th onclick="sortDistrictSummary('pending')">Pending ⇅</th><th onclick="sortDistrictSummary('targetPct')">Target % ⇅</th>` : ""}
       </tr>`;
 
       let list = analyticsState.districtSummary.filter(r => !q || r.district.toLowerCase().includes(q));
@@ -911,30 +1047,192 @@
         return ((a[sk] || 0) - (b[sk] || 0)) * dir;
       });
 
-      document.getElementById("analyticsDistTbody").innerHTML = list.map((r, i) => `
-        <tr>
+      document.getElementById("analyticsDistTbody").innerHTML = list.map((r, i) => {
+        const isOwn = analyticsState.isDm && r.district === analyticsState.userDistrict;
+        return `
+        <tr class="${isOwn ? 'dm-own-row' : ''}">
           <td>${i + 1}</td>
-          <td><strong>${escapeHtml(r.district)}</strong></td>
+          <td><strong>${escapeHtml(r.district)}</strong>${isOwn ? ' <span class="badge-pill badge-blue">Your District</span>' : ''}</td>
+          ${hasTargets ? `<td>${fmtNum(r.target)}</td>` : ""}
           <td>${fmtNum(r.totalCscs)}</td>
           <td>${fmtNum(r.activeCscs)}</td>
           <td>${fmtNum(r.zeroCscs)}</td>
-          <td>
-            <div class="prog-wrap">
-              <div class="prog-bg"><div class="prog-fill" style="width:${Math.min(100, Math.round(r.activePct))}%"></div></div>
-              <span><strong>${Number(r.activePct || 0).toFixed(1)}%</strong></span>
-            </div>
-          </td>
+          <td><strong>${Number(r.activePct || 0).toFixed(1)}%</strong></td>
           ${mCols.map(m => `<td>${fmtNum(r.months[m] || 0)}</td>`).join("")}
           <td><strong>${fmtNum(r.totalAch)}</strong></td>
-        </tr>
-      `).join("");
+          ${hasTargets ? `<td>${fmtNum(r.pending)}</td><td>
+            <div class="prog-wrap">
+              <div class="prog-bg"><div class="prog-fill" style="width:${Math.min(100, Math.round(r.targetPct))}%"></div></div>
+              <span><strong>${Number(r.targetPct || 0).toFixed(1)}%</strong></span>
+            </div>
+          </td>` : ""}
+        </tr>`;
+      }).join("");
     }
 
-    function populateVleDistrictFilter() {
-      const sel = document.getElementById("analyticsVleDistFilter");
+    function renderAdskAnalysisTable() {
+      const rows = analyticsState.districtSummary || [];
+      document.getElementById("analyticsAdskTbody").innerHTML = rows.map((r, idx) => {
+        const isOwn = analyticsState.isDm && r.district === analyticsState.userDistrict;
+        return `
+        <tr class="${isOwn ? 'dm-own-row' : ''}">
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(r.district)}</strong></td>
+          <td>${fmtNum(r.totalCscs)}</td>
+          <td>${fmtNum(r.adskCount)}</td>
+          <td><span class="badge-pill badge-green">${fmtNum(r.adskActive)}</span></td>
+          <td><strong>${fmtNum(r.adskAch)}</strong></td>
+          <td>${fmtNum(r.nonAdskCount)}</td>
+          <td>${fmtNum(r.nonAdskAch)}</td>
+          <td>${Number(r.adskSharePct || 0).toFixed(1)}%</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function populateFocusAndVleFilters() {
       const dists = analyticsState.districts || [];
-      sel.innerHTML = '<option value="">All Districts (' + dists.length + ')</option>' +
-        dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      const vleSel = document.getElementById("analyticsVleDistFilter");
+      const aiSel = document.getElementById("aiFocusDistSelect");
+
+      if (analyticsState.isDm && analyticsState.userDistrict) {
+        vleSel.innerHTML = `<option value="${escapeHtml(analyticsState.userDistrict)}">${escapeHtml(analyticsState.userDistrict)} (Locked)</option>`;
+        vleSel.value = analyticsState.userDistrict;
+        vleSel.disabled = true;
+
+        aiSel.innerHTML = `<option value="${escapeHtml(analyticsState.userDistrict)}">${escapeHtml(analyticsState.userDistrict)} (Your District)</option>`;
+        aiSel.value = analyticsState.userDistrict;
+        aiSel.disabled = true;
+        document.getElementById("vleDrilldownTitle").textContent = `🔎 CSC / VLE Performance Drilldown (${analyticsState.userDistrict})`;
+      } else {
+        vleSel.disabled = false;
+        vleSel.innerHTML = `<option value="">All Districts (${dists.length})</option>` +
+          dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+
+        aiSel.disabled = false;
+        aiSel.innerHTML = `<option value="ALL STATE">All State Overview</option>` +
+          dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+        document.getElementById("vleDrilldownTitle").textContent = "🔎 CSC / VLE Performance Drilldown (All Districts)";
+      }
+    }
+
+    function onFocusDistrictChange() {
+      renderBlockMonitor();
+      loadAiDistrictGuidance();
+    }
+
+    function renderBlockMonitor() {
+      const focusDist = analyticsState.isDm && analyticsState.userDistrict
+        ? analyticsState.userDistrict
+        : (document.getElementById("aiFocusDistSelect").value || "ALL STATE");
+
+      const tbody = document.getElementById("analyticsBlockTbody");
+      const titleEl = document.getElementById("blockMonitorTitle");
+
+      let blocks = [];
+      if (focusDist === "ALL STATE") {
+        titleEl.textContent = "📍 Block-wise Field Performance Monitor (Top & Lagging Blocks across State — Pick a District above for full block view)";
+        Object.keys(analyticsState.blockSummaryByDist).forEach(d => {
+          (analyticsState.blockSummaryByDist[d] || []).forEach(b => {
+            blocks.push({ ...b, block: `${b.block} (${d})` });
+          });
+        });
+        blocks.sort((a, b) => a.activePct - b.activePct);
+        blocks = blocks.slice(0, 30);
+      } else {
+        titleEl.textContent = `📍 Block-wise Field Performance Monitor — ${focusDist}`;
+        blocks = [...(analyticsState.blockSummaryByDist[focusDist] || [])].sort((a, b) => a.activePct - b.activePct);
+      }
+
+      tbody.innerHTML = blocks.length === 0
+        ? '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px;">No block records found for this selection.</td></tr>'
+        : blocks.map((b, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(b.block)}</strong></td>
+            <td>${fmtNum(b.totalCscs)}</td>
+            <td><span class="badge-pill badge-green">${fmtNum(b.activeCscs)}</span></td>
+            <td><span class="badge-pill ${b.zeroCscs > 0 ? 'badge-red' : 'badge-blue'}">${fmtNum(b.zeroCscs)}</span></td>
+            <td><strong>${Number(b.activePct || 0).toFixed(1)}%</strong></td>
+            <td>${fmtNum(b.adskCount)}</td>
+            <td>${fmtNum(b.latestAch)}</td>
+            <td><strong>${fmtNum(b.totalAch)}</strong></td>
+          </tr>
+        `).join("");
+    }
+
+    async function loadAiDistrictGuidance() {
+      const focusDist = analyticsState.isDm && analyticsState.userDistrict
+        ? analyticsState.userDistrict
+        : (document.getElementById("aiFocusDistSelect").value || "ALL STATE");
+
+      const bodyEl = document.getElementById("aiGuidanceBody");
+      const badgeEl = document.getElementById("aiSourceBadge");
+      const btn = document.getElementById("aiRefreshBtn");
+      bodyEl.textContent = `Analyzing ${focusDist} performance metrics...`;
+      badgeEl.textContent = "Analyzing...";
+      if (btn) btn.disabled = true;
+
+      let ctx = {};
+      if (focusDist === "ALL STATE") {
+        const k = analyticsState.kpis || {};
+        ctx = {
+          target: k.totalTarget || 0,
+          pending: k.totalPending || 0,
+          totalAch: k.totalAch || 0,
+          totalCscs: k.totalCscs || 0,
+          activeCscs: k.activeCscs || 0,
+          zeroCscs: k.zeroCscs || 0,
+          adskCount: k.adskTotal || 0,
+          adskAch: k.adskAch || 0,
+          nonAdskCount: k.nonAdskCount || 0,
+          nonAdskAch: k.nonAdskAch || 0,
+          latestMonth: k.latestMonth || "",
+          latestAch: k.latestTotal || 0,
+          weakBlocks: []
+        };
+      } else {
+        const dRow = analyticsState.districtSummary.find(d => d.district === focusDist) || {};
+        const dBlocks = [...(analyticsState.blockSummaryByDist[focusDist] || [])].sort((a, b) => a.activePct - b.activePct);
+        const latestM = analyticsState.monthCols.length ? analyticsState.monthCols[analyticsState.monthCols.length - 1] : "";
+        ctx = {
+          target: dRow.target || 0,
+          pending: dRow.pending || 0,
+          totalAch: dRow.totalAch || 0,
+          totalCscs: dRow.totalCscs || 0,
+          activeCscs: dRow.activeCscs || 0,
+          zeroCscs: dRow.zeroCscs || 0,
+          adskCount: dRow.adskCount || 0,
+          adskAch: dRow.adskAch || 0,
+          nonAdskCount: dRow.nonAdskCount || 0,
+          nonAdskAch: dRow.nonAdskAch || 0,
+          latestMonth: latestM,
+          latestAch: latestM && dRow.months ? (dRow.months[latestM] || 0) : 0,
+          weakBlocks: dBlocks.slice(0, 3).map(b => ({ block: b.block, activePct: b.activePct, zeroCscs: b.zeroCscs }))
+        };
+      }
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({
+            action: "getAiDistrictGuidance",
+            district: focusDist,
+            summaryContext: ctx
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || "Guidance failed");
+        badgeEl.textContent = data.source === "gemini" ? "✨ Powered by Gemini AI" : "⚡ Smart Analytics Engine";
+        badgeEl.className = "badge-pill " + (data.source === "gemini" ? "badge-green" : "badge-blue");
+        bodyEl.textContent = data.guidanceText || "No guidance available.";
+      } catch (err) {
+        badgeEl.textContent = "Offline";
+        badgeEl.className = "badge-pill badge-amber";
+        bodyEl.textContent = "Guidance load error: " + (err.message || err);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     function debouncedVleSearch() {
@@ -945,7 +1243,9 @@
     async function loadVleDrilldownPage(page) {
       analyticsState.vlePage = Math.max(1, page || 1);
       const offset = (analyticsState.vlePage - 1) * analyticsState.vlePageSize;
-      const district = document.getElementById("analyticsVleDistFilter").value;
+      const district = analyticsState.isDm && analyticsState.userDistrict
+        ? analyticsState.userDistrict
+        : document.getElementById("analyticsVleDistFilter").value;
       const segment = document.getElementById("analyticsVleSegFilter").value;
       const search = (document.getElementById("analyticsVleSearch").value || "").trim();
 
@@ -999,7 +1299,7 @@
               <td><span class="badge-pill ${r.isAdsk ? 'badge-blue' : 'badge-amber'}">${escapeHtml(r.adskType)}</span></td>
               ${mCols.map(m => `<td>${fmtNum((r.months && r.months[m]) || 0)}</td>`).join("")}
               <td><strong>${fmtNum(r.total)}</strong></td>
-              <td>${r.isInactive ? '<span class="badge-pill badge-red">ADSK Inactive</span>' : (r.total > 0 ? '<span class="badge-pill badge-green">Active</span>' : '<span class="badge-pill badge-amber">Zero</span>')}</td>
+              <td>${r.total > 0 ? '<span class="badge-pill badge-green">Active</span>' : '<span class="badge-pill badge-red">Zero</span>'}</td>
             </tr>
           `).join("");
 
@@ -1024,6 +1324,7 @@
         const obj = {
           "S.No": i + 1,
           "District": r.district,
+          "Total Target": r.target || 0,
           "Total CSCs": r.totalCscs,
           "Active CSCs": r.activeCscs,
           "Zero CSCs": r.zeroCscs,
@@ -1031,6 +1332,8 @@
         };
         analyticsState.monthCols.forEach(m => { obj[m] = r.months[m] || 0; });
         obj["Total Achvmnt"] = r.totalAch;
+        obj["Pending"] = r.pending || 0;
+        obj["Target %"] = Number((r.targetPct || 0).toFixed(2));
         return obj;
       });
       const ws = XLSX.utils.json_to_sheet(rows);
@@ -1042,7 +1345,6 @@
         "Total CSCs": r.totalCscs,
         "ADSK (MOU)": r.adskCount,
         "ADSK Active": r.adskActive,
-        "ADSK Inactive": r.adskInactive,
         "ADSK Achvmnt": r.adskAch,
         "Non-ADSK": r.nonAdskCount,
         "Non-ADSK Achvmnt": r.nonAdskAch,
@@ -1050,12 +1352,14 @@
       }));
       const wsAdsk = XLSX.utils.json_to_sheet(adskRows);
       XLSX.utils.book_append_sheet(wb, wsAdsk, "ADSK Analysis");
-      XLSX.writeFile(wb, "Labour_Report_District_Summary.xlsx");
+      XLSX.writeFile(wb, "Labour_eKYC_District_Summary.xlsx");
     }
 
     async function exportFilteredVleExcel() {
       if (typeof XLSX === "undefined") return;
-      const district = document.getElementById("analyticsVleDistFilter").value;
+      const district = analyticsState.isDm && analyticsState.userDistrict
+        ? analyticsState.userDistrict
+        : document.getElementById("analyticsVleDistFilter").value;
       const segment = document.getElementById("analyticsVleSegFilter").value;
       const search = (document.getElementById("analyticsVleSearch").value || "").trim();
       setLoading(true, "Preparing Filtered CSC Export...");
@@ -1085,8 +1389,7 @@
             "Block": r.block,
             "GP": r.gp,
             "VLE Name": r.operator,
-            "ADSK": r.adskType,
-            "ADSK Inactive": r.isInactive ? "Inactive" : ""
+            "ADSK": r.adskType
           };
           mCols.forEach(m => { obj[m] = (r.months && r.months[m]) || 0; });
           obj["Total"] = r.total;
@@ -1095,7 +1398,7 @@
         const ws = XLSX.utils.json_to_sheet(rows);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Filtered CSCs");
-        XLSX.writeFile(wb, "Labour_Report_Filtered_CSCs.xlsx");
+        XLSX.writeFile(wb, "Labour_eKYC_Filtered_CSCs.xlsx");
       } catch (err) {
         alert("Export error: " + (err.message || err));
       } finally {
@@ -1629,7 +1932,7 @@
       setMessage(`Exported ${filteredRecords.length} records successfully!`, "success");
     }
 
-    loadData();
+    loadLabourAnalytics(false);
   </script>
 </body>
 </html>
