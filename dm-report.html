@@ -582,7 +582,10 @@
       <div id="verticalUploadPanel" class="analytics-section" style="display:none; border-color:#818cf8; background:#f8fafc;">
         <div class="analytics-section-title" style="border-bottom-color:#c7d2fe;">
           <span>📤 State Team: Update Labour Report from Portal Excel (.xlsx)</span>
-          <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="toggleVerticalUploadPanel()">✖ Close</button>
+          <button type="button" style="padding:6px 12px; font-size:12px; border:1.5px solid #94a3b8; background:#ffffff; color:#0f172a; border-radius:6px; font-weight:700; cursor:pointer;" onclick="toggleVerticalUploadPanel()">✖ Close</button>
+        </div>
+        <div id="verticalSyncLockBanner" style="margin-bottom:12px; padding:8px 12px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; font-size:12.5px; color:#1e3a8a; font-weight:600;">
+          📅 Checking last synced date...
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; align-items:end;">
           <div>
@@ -590,30 +593,26 @@
             <input type="file" id="verticalExcelFile" accept=".xlsx,.xls" style="width:100%;padding:6px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12.5px;" />
           </div>
           <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">2. Update Mode</label>
-            <select id="verticalUploadMode" onchange="onVerticalModeChange()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
-              <option value="add">➕ Add to Month Column (Daily / Chunk)</option>
-              <option value="replace">🔄 Replace Month Column (Full Month)</option>
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">2. Report Period</label>
+            <select id="verticalDateRangeType" onchange="onVerticalRangeTypeChange()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;font-weight:600;">
+              <option value="single">Single Day</option>
+              <option value="multi">Multiple Days (From – To, both including)</option>
             </select>
           </div>
-          <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">3. Target Month Column</label>
-            <select id="verticalTargetCol" onchange="onVerticalColChange()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;"></select>
+          <div id="verticalSingleDateWrap">
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">3. Select Date</label>
+            <input type="date" id="verticalSingleDate" style="width:100%;padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;" />
           </div>
-          <div id="verticalNewColWrap" style="display:none;">
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">New Month Column Name</label>
-            <input type="text" id="verticalNewColName" placeholder="e.g. Jan'27" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <div id="verticalFromDateWrap" style="display:none;">
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">3A. From Date (Including)</label>
+            <input type="date" id="verticalFromDate" style="width:100%;padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;" />
           </div>
-          <div id="verticalRenameWrap">
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">Rename Column Header (Optional)</label>
-            <input type="text" id="verticalRenameColTo" placeholder="e.g. 22nd Dec" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;" />
-          </div>
-          <div id="verticalDateTagWrap">
-            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">Date Tag (Duplicate Check)</label>
-            <input type="text" id="verticalDateTag" placeholder="e.g. 21 Dec" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <div id="verticalToDateWrap" style="display:none;">
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">3B. To Date (Including)</label>
+            <input type="date" id="verticalToDate" style="width:100%;padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;" />
           </div>
           <div>
-            <button type="button" id="verticalUploadSubmitBtn" class="btn-action-green" style="width:100%;" onclick="processAndUploadVerticalExcel(false)">⚡ Process &amp; Update Sheet</button>
+            <button type="button" id="verticalUploadSubmitBtn" class="btn-action-green" style="width:100%;" onclick="processAndUploadVerticalExcel()">⚡ Process &amp; Update Sheet</button>
           </div>
         </div>
         <div id="verticalUploadMsg" style="margin-top:10px;font-size:13px;font-weight:600;"></div>
@@ -887,6 +886,7 @@
       isDm: false,
       userDistrict: "",
       hasTargets: false,
+      lastSyncedDate: "2026-12-20",
       monthCols: [],
       monthlyTotals: [],
       kpis: null,
@@ -927,6 +927,7 @@
         analyticsState.isDm = Boolean(data.isDm);
         analyticsState.userDistrict = String(data.userDistrict || "").trim().toUpperCase();
         analyticsState.hasTargets = Boolean(data.hasTargets);
+        analyticsState.lastSyncedDate = String(data.lastSyncedDate || "2026-12-20").trim();
         analyticsState.monthCols = data.monthCols || [];
         analyticsState.monthlyTotals = data.monthlyTotals || [];
         analyticsState.kpis = data.kpis || {};
@@ -1371,31 +1372,34 @@
     }
 
     function populateVerticalUploadCols() {
-      const sel = document.getElementById("verticalTargetCol");
-      if (!sel) return;
-      const cols = analyticsState.monthCols || [];
-      sel.innerHTML = cols.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("") +
-        '<option value="__NEW__">➕ Add New Month Column</option>';
-      if (cols.length > 0) {
-        sel.value = cols[cols.length - 1];
+      const last = analyticsState.lastSyncedDate || "2026-12-20";
+      const parts = last.split("-").map(Number);
+      const nextDt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1));
+      const minIso = nextDt.toISOString().slice(0, 10);
+
+      const banner = document.getElementById("verticalSyncLockBanner");
+      if (banner) {
+        banner.textContent = `📅 Sheet me data ${last} tak pehle se synced hai. Sirf ${minIso} ya uske baad ki date select kar sakte hain.`;
       }
-      onVerticalColChange();
-      onVerticalModeChange();
+      ["verticalSingleDate", "verticalFromDate", "verticalToDate"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.min = minIso;
+          if (!el.value || el.value < minIso) el.value = minIso;
+        }
+      });
+      onVerticalRangeTypeChange();
     }
 
-    function onVerticalColChange() {
-      const val = document.getElementById("verticalTargetCol").value;
-      const isNew = val === "__NEW__";
-      document.getElementById("verticalNewColWrap").style.display = isNew ? "block" : "none";
-      document.getElementById("verticalRenameWrap").style.display = isNew ? "none" : "block";
+    function onVerticalRangeTypeChange() {
+      const type = document.getElementById("verticalDateRangeType").value;
+      const isSingle = type === "single";
+      document.getElementById("verticalSingleDateWrap").style.display = isSingle ? "block" : "none";
+      document.getElementById("verticalFromDateWrap").style.display = isSingle ? "none" : "block";
+      document.getElementById("verticalToDateWrap").style.display = isSingle ? "none" : "block";
     }
 
-    function onVerticalModeChange() {
-      const mode = document.getElementById("verticalUploadMode").value;
-      document.getElementById("verticalDateTagWrap").style.display = mode === "add" ? "block" : "none";
-    }
-
-    async function processAndUploadVerticalExcel(forceDuplicate) {
+    async function processAndUploadVerticalExcel() {
       const fileInput = document.getElementById("verticalExcelFile");
       const msgEl = document.getElementById("verticalUploadMsg");
       const btn = document.getElementById("verticalUploadSubmitBtn");
@@ -1410,18 +1414,28 @@
         return;
       }
 
-      const mode = document.getElementById("verticalUploadMode").value;
-      const targetCol = document.getElementById("verticalTargetCol").value;
-      const newColName = (document.getElementById("verticalNewColName").value || "").trim();
-      const renameColTo = (document.getElementById("verticalRenameColTo").value || "").trim();
-      const dateTag = (document.getElementById("verticalDateTag").value || "").trim();
+      const rangeType = document.getElementById("verticalDateRangeType").value;
+      const fromDate = rangeType === "single"
+        ? document.getElementById("verticalSingleDate").value
+        : document.getElementById("verticalFromDate").value;
+      const toDate = rangeType === "single"
+        ? fromDate
+        : document.getElementById("verticalToDate").value;
 
-      if (targetCol === "__NEW__" && !newColName) {
-        msgEl.innerHTML = '<span style="color:#dc2626;">Please enter New Month Column Name (e.g. Jan\'27).</span>';
+      if (!fromDate || !toDate) {
+        msgEl.innerHTML = '<span style="color:#dc2626;">Please select valid Date(s).</span>';
         return;
       }
-      if (mode === "add" && !dateTag) {
-        msgEl.innerHTML = '<span style="color:#dc2626;">Please enter a Date Tag (e.g. 21 Dec) to prevent duplicate uploads.</span>';
+      if (fromDate <= analyticsState.lastSyncedDate) {
+        msgEl.innerHTML = `<span style="color:#dc2626;">Data ${escapeHtml(analyticsState.lastSyncedDate)} tak pehle se synced hai. Kripya uske baad ki date select karein.</span>`;
+        return;
+      }
+      if (fromDate > toDate) {
+        msgEl.innerHTML = '<span style="color:#dc2626;">From Date, To Date se baad ki nahi ho sakti.</span>';
+        return;
+      }
+      if (fromDate.slice(0, 7) !== toDate.slice(0, 7)) {
+        msgEl.innerHTML = '<span style="color:#dc2626;">Ek baar me sirf ek hi mahine ki dates select karein.</span>';
         return;
       }
 
@@ -1485,30 +1499,18 @@
           headers: workerHeaders(),
           body: JSON.stringify({
             action: "updateLabourReportFromUpload",
-            targetCol,
-            newColName,
-            renameColTo,
-            mode,
-            dateTag,
-            forceDuplicate: Boolean(forceDuplicate),
+            fromDate,
+            toDate,
             countsMap,
             fallbackMeta
           })
         });
         const data = await res.json();
-        if (data && data.duplicateTag && !forceDuplicate) {
-          setLoading(false);
-          if (confirm(data.error + "\n\nKya aap phir bhi force-add karna chahte hain?")) {
-            return processAndUploadVerticalExcel(true);
-          }
-          msgEl.innerHTML = `<span style="color:#d97706;">Cancelled: ${escapeHtml(data.error)}</span>`;
-          return;
-        }
         if (!res.ok || !data.success) {
           throw new Error((data && data.error) || "Update failed.");
         }
 
-        msgEl.innerHTML = `<span style="color:#15803d;">✅ Updated '${escapeHtml(data.colName)}': ${fmtNum(data.updatedRows)} existing CSCs updated, ${fmtNum(data.addedRows)} new CSCs added via Rollout Master Sheet!</span>`;
+        msgEl.innerHTML = `<span style="color:#15803d;">✅ Column '${escapeHtml(data.colName)}' updated (Synced till ${escapeHtml(data.lastSyncedDate)}): ${fmtNum(data.updatedRows)} existing CSCs updated, ${fmtNum(data.addedRows)} new CSCs added!</span>`;
         fileInput.value = "";
         await loadLabourAnalytics(true);
       } catch (err) {
