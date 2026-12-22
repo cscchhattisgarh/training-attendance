@@ -573,9 +573,50 @@
           <div style="font-size:13px; color:#334155;" id="analyticsFileStatus">Loading Statewide &amp; District Performance Analytics...</div>
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="verticalUploadToggleBtn" class="btn-action-purple" style="display:none;" onclick="toggleVerticalUploadPanel()">⬆ Update Report (.xlsx)</button>
           <button type="button" id="analyticsRefreshBtn" class="btn-action-blue" onclick="loadLabourAnalytics(true)">🔄 Refresh Report</button>
           <button type="button" id="analyticsExportAllBtn" class="btn-action-green" style="display:none;" onclick="exportAnalyticsSummaryExcel()">⬇ Export District Summary</button>
         </div>
+      </div>
+
+      <div id="verticalUploadPanel" class="analytics-section" style="display:none; border-color:#818cf8; background:#f8fafc;">
+        <div class="analytics-section-title" style="border-bottom-color:#c7d2fe;">
+          <span>📤 State Team: Update Labour Report from Portal Excel (.xlsx)</span>
+          <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="toggleVerticalUploadPanel()">✖ Close</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; align-items:end;">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">1. Select Excel File (eKYC Count Report)</label>
+            <input type="file" id="verticalExcelFile" accept=".xlsx,.xls" style="width:100%;padding:6px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12.5px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">2. Update Mode</label>
+            <select id="verticalUploadMode" onchange="onVerticalModeChange()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+              <option value="add">➕ Add to Month Column (Daily / Chunk)</option>
+              <option value="replace">🔄 Replace Month Column (Full Month)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">3. Target Month Column</label>
+            <select id="verticalTargetCol" onchange="onVerticalColChange()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;"></select>
+          </div>
+          <div id="verticalNewColWrap" style="display:none;">
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">New Month Column Name</label>
+            <input type="text" id="verticalNewColName" placeholder="e.g. Jan'27" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </div>
+          <div id="verticalRenameWrap">
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">Rename Column Header (Optional)</label>
+            <input type="text" id="verticalRenameColTo" placeholder="e.g. 22nd Dec" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </div>
+          <div id="verticalDateTagWrap">
+            <label style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;">Date Tag (Duplicate Check)</label>
+            <input type="text" id="verticalDateTag" placeholder="e.g. 21 Dec" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </div>
+          <div>
+            <button type="button" id="verticalUploadSubmitBtn" class="btn-action-green" style="width:100%;" onclick="processAndUploadVerticalExcel(false)">⚡ Process &amp; Update Sheet</button>
+          </div>
+        </div>
+        <div id="verticalUploadMsg" style="margin-top:10px;font-size:13px;font-weight:600;"></div>
       </div>
 
       <div id="analyticsDashboard" style="display:none;">
@@ -910,6 +951,11 @@
 
         document.getElementById("analyticsExportAllBtn").style.display = "inline-block";
         document.getElementById("analyticsDashboard").style.display = "block";
+        const upToggle = document.getElementById("verticalUploadToggleBtn");
+        if (upToggle) {
+          upToggle.style.display = analyticsState.isDm ? "none" : "inline-block";
+        }
+        if (!analyticsState.isDm) populateVerticalUploadCols();
 
         populateFocusAndVleFilters();
         renderAnalyticsKpis();
@@ -1316,6 +1362,162 @@
 
     function changeVlePage(delta) {
       loadVleDrilldownPage(analyticsState.vlePage + delta);
+    }
+
+    function toggleVerticalUploadPanel() {
+      const p = document.getElementById("verticalUploadPanel");
+      if (!p) return;
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    }
+
+    function populateVerticalUploadCols() {
+      const sel = document.getElementById("verticalTargetCol");
+      if (!sel) return;
+      const cols = analyticsState.monthCols || [];
+      sel.innerHTML = cols.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("") +
+        '<option value="__NEW__">➕ Add New Month Column</option>';
+      if (cols.length > 0) {
+        sel.value = cols[cols.length - 1];
+      }
+      onVerticalColChange();
+      onVerticalModeChange();
+    }
+
+    function onVerticalColChange() {
+      const val = document.getElementById("verticalTargetCol").value;
+      const isNew = val === "__NEW__";
+      document.getElementById("verticalNewColWrap").style.display = isNew ? "block" : "none";
+      document.getElementById("verticalRenameWrap").style.display = isNew ? "none" : "block";
+    }
+
+    function onVerticalModeChange() {
+      const mode = document.getElementById("verticalUploadMode").value;
+      document.getElementById("verticalDateTagWrap").style.display = mode === "add" ? "block" : "none";
+    }
+
+    async function processAndUploadVerticalExcel(forceDuplicate) {
+      const fileInput = document.getElementById("verticalExcelFile");
+      const msgEl = document.getElementById("verticalUploadMsg");
+      const btn = document.getElementById("verticalUploadSubmitBtn");
+      const file = fileInput && fileInput.files && fileInput.files[0];
+
+      if (!file) {
+        msgEl.innerHTML = '<span style="color:#dc2626;">Please select an Excel (.xlsx / .xls) file first.</span>';
+        return;
+      }
+      if (typeof XLSX === "undefined") {
+        msgEl.innerHTML = '<span style="color:#dc2626;">SheetJS library not loaded. Please refresh page.</span>';
+        return;
+      }
+
+      const mode = document.getElementById("verticalUploadMode").value;
+      const targetCol = document.getElementById("verticalTargetCol").value;
+      const newColName = (document.getElementById("verticalNewColName").value || "").trim();
+      const renameColTo = (document.getElementById("verticalRenameColTo").value || "").trim();
+      const dateTag = (document.getElementById("verticalDateTag").value || "").trim();
+
+      if (targetCol === "__NEW__" && !newColName) {
+        msgEl.innerHTML = '<span style="color:#dc2626;">Please enter New Month Column Name (e.g. Jan\'27).</span>';
+        return;
+      }
+      if (mode === "add" && !dateTag) {
+        msgEl.innerHTML = '<span style="color:#dc2626;">Please enter a Date Tag (e.g. 21 Dec) to prevent duplicate uploads.</span>';
+        return;
+      }
+
+      btn.disabled = true;
+      msgEl.innerHTML = '<span style="color:#1d4ed8;">Reading Excel in browser & aggregating CSC IDs...</span>';
+      setLoading(true, "Processing Excel in browser...");
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const wb = XLSX.read(new Uint8Array(buffer), { type: "array" });
+        const sheetName = wb.SheetNames.find(n => /ekyc\s*count/i.test(n)) || wb.SheetNames[0];
+        const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: "" });
+        if (!aoa || aoa.length < 2) throw new Error("Excel sheet is empty.");
+
+        const headers = aoa[0].map(h => String(h || "").trim());
+        const idxCsc = headers.findIndex(h => /^csc\s*id$/i.test(h) || /csc\s*id/i.test(h));
+        const idxTotal = headers.findIndex(h => h.includes("कुल आवेदन") || /^total(\s*applications)?$/i.test(h));
+        const idxDist = headers.findIndex(h => h.includes("जिला") || /^district/i.test(h));
+        const idxBlock = headers.findIndex(h => h.includes("ब्लॉक") || /^block/i.test(h));
+        const idxGp = headers.findIndex(h => h.includes("ग्राम पंचायत") || /^gp$/i.test(h));
+        const idxVil = headers.findIndex(h => h.includes("ग्राम/वार्ड") || /^village/i.test(h));
+        const idxOp = headers.findIndex(h => h.includes("ऑपरेटर") || /operator|vle/i.test(h));
+
+        if (idxCsc < 0 || idxTotal < 0) {
+          throw new Error("Required columns ('CSC ID' and 'कुल आवेदन') not found in Excel.");
+        }
+
+        const countsMap = {};
+        const fallbackMeta = {};
+        let totalSum = 0;
+
+        for (let r = 1; r < aoa.length; r++) {
+          const row = aoa[r];
+          const rawCsc = String(row[idxCsc] || "").trim().split(".")[0];
+          if (!/^\d{8,14}$/.test(rawCsc)) continue;
+          const val = Number(String(row[idxTotal] || "0").replace(/[^0-9.-]/g, "")) || 0;
+          countsMap[rawCsc] = (countsMap[rawCsc] || 0) + val;
+          totalSum += val;
+
+          if (!fallbackMeta[rawCsc]) {
+            const rawOp = idxOp >= 0 ? String(row[idxOp] || "").split(/\r?\n/)[0].trim() : "";
+            const gpVal = idxGp >= 0 ? String(row[idxGp] || "").trim() : "";
+            const vilVal = idxVil >= 0 ? String(row[idxVil] || "").trim() : "";
+            fallbackMeta[rawCsc] = {
+              district: idxDist >= 0 ? String(row[idxDist] || "").trim() : "",
+              block: idxBlock >= 0 ? String(row[idxBlock] || "").trim() : "",
+              gp: gpVal || vilVal,
+              name: rawOp
+            };
+          }
+        }
+
+        const uniqueCscs = Object.keys(countsMap).length;
+        if (uniqueCscs === 0) throw new Error("No valid CSC ID rows found in Excel.");
+
+        msgEl.innerHTML = `<span style="color:#1d4ed8;">Aggregated ${fmtNum(uniqueCscs)} unique CSC IDs (Total Count: ${fmtNum(totalSum)}). Updating Google Sheet...</span>`;
+        setLoading(true, `Updating ${fmtNum(uniqueCscs)} CSC IDs in Labour_Report...`);
+
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({
+            action: "updateLabourReportFromUpload",
+            targetCol,
+            newColName,
+            renameColTo,
+            mode,
+            dateTag,
+            forceDuplicate: Boolean(forceDuplicate),
+            countsMap,
+            fallbackMeta
+          })
+        });
+        const data = await res.json();
+        if (data && data.duplicateTag && !forceDuplicate) {
+          setLoading(false);
+          if (confirm(data.error + "\n\nKya aap phir bhi force-add karna chahte hain?")) {
+            return processAndUploadVerticalExcel(true);
+          }
+          msgEl.innerHTML = `<span style="color:#d97706;">Cancelled: ${escapeHtml(data.error)}</span>`;
+          return;
+        }
+        if (!res.ok || !data.success) {
+          throw new Error((data && data.error) || "Update failed.");
+        }
+
+        msgEl.innerHTML = `<span style="color:#15803d;">✅ Updated '${escapeHtml(data.colName)}': ${fmtNum(data.updatedRows)} existing CSCs updated, ${fmtNum(data.addedRows)} new CSCs added via Rollout Master Sheet!</span>`;
+        fileInput.value = "";
+        await loadLabourAnalytics(true);
+      } catch (err) {
+        console.error(err);
+        msgEl.innerHTML = `<span style="color:#dc2626;">❌ Error: ${escapeHtml(err.message || String(err))}</span>`;
+      } finally {
+        btn.disabled = false;
+        setLoading(false);
+      }
     }
 
     function exportAnalyticsSummaryExcel() {
