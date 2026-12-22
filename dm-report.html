@@ -647,7 +647,10 @@
         <div class="analytics-section">
           <div class="analytics-section-title">
             <span>📊 District-wise Target vs Achievement Summary</span>
-            <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:7px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:7px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+              <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportDistrictSummaryOnlyExcel()">⬇ Export Excel</button>
+            </div>
           </div>
           <div class="analytics-table-wrap">
             <table id="analyticsDistTable">
@@ -661,21 +664,21 @@
         <div class="analytics-section">
           <div class="analytics-section-title">
             <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis</span>
-            <span style="font-size:12px; font-weight:600; color:#475569;">Statewide Distribution</span>
+            <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportAdskSummaryOnlyExcel()">⬇ Export Excel</button>
           </div>
           <div class="analytics-table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>S.No</th>
-                  <th>District</th>
-                  <th>Total CSCs</th>
-                  <th>ADSK (MOU)</th>
-                  <th>ADSK Active</th>
-                  <th>ADSK Achvmnt</th>
-                  <th>Non-ADSK</th>
-                  <th>Non-ADSK Achvmnt</th>
-                  <th>ADSK Share %</th>
+                  <th onclick="sortAdskTable('district')">District ⇅</th>
+                  <th onclick="sortAdskTable('totalCscs')">Total CSCs ⇅</th>
+                  <th onclick="sortAdskTable('adskCount')">ADSK (MOU) ⇅</th>
+                  <th onclick="sortAdskTable('adskActive')">ADSK Active ⇅</th>
+                  <th onclick="sortAdskTable('adskAch')">ADSK Achvmnt ⇅</th>
+                  <th onclick="sortAdskTable('nonAdskCount')">Non-ADSK ⇅</th>
+                  <th onclick="sortAdskTable('nonAdskAch')">Non-ADSK Achvmnt ⇅</th>
+                  <th onclick="sortAdskTable('adskSharePct')">ADSK Share % ⇅</th>
                 </tr>
               </thead>
               <tbody id="analyticsAdskTbody"></tbody>
@@ -702,21 +705,21 @@
         <div class="analytics-section">
           <div class="analytics-section-title">
             <span id="blockMonitorTitle">📍 Block-wise Field Performance Monitor</span>
-            <span style="font-size:12px; font-weight:600; color:#475569;">Lagging blocks par turant dhyan dein</span>
+            <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportBlockMonitorExcel()">⬇ Export Excel</button>
           </div>
           <div class="analytics-table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>S.No</th>
-                  <th>Block</th>
-                  <th>Total CSCs</th>
-                  <th>Active CSCs</th>
-                  <th>Zero CSCs</th>
-                  <th>Active %</th>
-                  <th>ADSK CSCs</th>
-                  <th>Latest Period</th>
-                  <th>Total Achvmnt</th>
+                  <th onclick="sortBlockTable('block')">Block ⇅</th>
+                  <th onclick="sortBlockTable('totalCscs')">Total CSCs ⇅</th>
+                  <th onclick="sortBlockTable('activeCscs')">Active CSCs ⇅</th>
+                  <th onclick="sortBlockTable('zeroCscs')">Zero CSCs ⇅</th>
+                  <th onclick="sortBlockTable('activePct')">Active % ⇅</th>
+                  <th onclick="sortBlockTable('adskCount')">ADSK CSCs ⇅</th>
+                  <th onclick="sortBlockTable('latestAch')">Latest Period ⇅</th>
+                  <th onclick="sortBlockTable('totalAch')">Total Achvmnt ⇅</th>
                 </tr>
               </thead>
               <tbody id="analyticsBlockTbody"></tbody>
@@ -895,6 +898,15 @@
       districts: [],
       distSortKey: "targetPct",
       distSortAsc: false,
+      adskSortKey: "adskAch",
+      adskSortAsc: false,
+      blockSortKey: "activePct",
+      blockSortAsc: true,
+      currentBlocks: [],
+      vleSortKey: "total",
+      vleSortAsc: false,
+      vleCurrentItems: [],
+      vleOffset: 0,
       vlePage: 1,
       vlePageSize: 50,
       vleTotal: 0,
@@ -1081,7 +1093,7 @@
         <th onclick="sortDistrictSummary('activeCscs')">Active CSCs ⇅</th>
         <th onclick="sortDistrictSummary('zeroCscs')">Zero CSCs ⇅</th>
         <th onclick="sortDistrictSummary('activePct')">Active % ⇅</th>
-        ${mCols.map(m => `<th>${escapeHtml(m)}</th>`).join("")}
+        ${mCols.map(m => `<th onclick="sortDistrictSummary('month:${escapeHtml(m)}')">${escapeHtml(m)} ⇅</th>`).join("")}
         <th onclick="sortDistrictSummary('totalAch')">Total Achvmnt ⇅</th>
         ${hasTargets ? `<th onclick="sortDistrictSummary('pending')">Pending ⇅</th><th onclick="sortDistrictSummary('targetPct')">Target % ⇅</th>` : ""}
       </tr>`;
@@ -1091,6 +1103,10 @@
       const dir = analyticsState.distSortAsc ? 1 : -1;
       list.sort((a, b) => {
         if (sk === "district") return a.district.localeCompare(b.district) * dir;
+        if (sk.startsWith("month:")) {
+          const mName = sk.slice(6);
+          return (((a.months && a.months[mName]) || 0) - ((b.months && b.months[mName]) || 0)) * dir;
+        }
         return ((a[sk] || 0) - (b[sk] || 0)) * dir;
       });
 
@@ -1117,8 +1133,24 @@
       }).join("");
     }
 
+    function sortAdskTable(key) {
+      if (analyticsState.adskSortKey === key) {
+        analyticsState.adskSortAsc = !analyticsState.adskSortAsc;
+      } else {
+        analyticsState.adskSortKey = key;
+        analyticsState.adskSortAsc = key === "district";
+      }
+      renderAdskAnalysisTable();
+    }
+
     function renderAdskAnalysisTable() {
-      const rows = analyticsState.districtSummary || [];
+      const rows = [...(analyticsState.districtSummary || [])];
+      const sk = analyticsState.adskSortKey || "adskAch";
+      const dir = analyticsState.adskSortAsc ? 1 : -1;
+      rows.sort((a, b) => {
+        if (sk === "district") return a.district.localeCompare(b.district) * dir;
+        return ((a[sk] || 0) - (b[sk] || 0)) * dir;
+      });
       document.getElementById("analyticsAdskTbody").innerHTML = rows.map((r, idx) => {
         const isOwn = analyticsState.isDm && r.district === analyticsState.userDistrict;
         return `
@@ -1167,6 +1199,16 @@
       loadAiDistrictGuidance();
     }
 
+    function sortBlockTable(key) {
+      if (analyticsState.blockSortKey === key) {
+        analyticsState.blockSortAsc = !analyticsState.blockSortAsc;
+      } else {
+        analyticsState.blockSortKey = key;
+        analyticsState.blockSortAsc = key === "block" || key === "activePct";
+      }
+      renderBlockMonitor();
+    }
+
     function renderBlockMonitor() {
       const focusDist = analyticsState.isDm && analyticsState.userDistrict
         ? analyticsState.userDistrict
@@ -1187,8 +1229,16 @@
         blocks = blocks.slice(0, 30);
       } else {
         titleEl.textContent = `📍 Block-wise Field Performance Monitor — ${focusDist}`;
-        blocks = [...(analyticsState.blockSummaryByDist[focusDist] || [])].sort((a, b) => a.activePct - b.activePct);
+        blocks = [...(analyticsState.blockSummaryByDist[focusDist] || [])];
       }
+
+      const bSk = analyticsState.blockSortKey || "activePct";
+      const bDir = analyticsState.blockSortAsc ? 1 : -1;
+      blocks.sort((a, b) => {
+        if (bSk === "block") return String(a.block || "").localeCompare(String(b.block || "")) * bDir;
+        return ((a[bSk] || 0) - (b[bSk] || 0)) * bDir;
+      });
+      analyticsState.currentBlocks = blocks;
 
       tbody.innerHTML = blocks.length === 0
         ? '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px;">No block records found for this selection.</td></tr>'
@@ -1319,36 +1369,12 @@
 
         const mCols = data.monthCols || analyticsState.monthCols || [];
         const items = data.items || [];
+        analyticsState.vleCurrentItems = items;
+        analyticsState.vleOffset = offset;
         analyticsState.vleTotal = data.total || 0;
         const totalPages = Math.max(1, Math.ceil(analyticsState.vleTotal / analyticsState.vlePageSize));
 
-        document.getElementById("analyticsVleThead").innerHTML = `<tr>
-          <th>S.No</th>
-          <th>CSC ID</th>
-          <th>District</th>
-          <th>Block</th>
-          <th>VLE Name</th>
-          <th>ADSK</th>
-          ${mCols.map(m => `<th>${escapeHtml(m)}</th>`).join("")}
-          <th>Total</th>
-          <th>Status</th>
-        </tr>`;
-
-        tbody.innerHTML = items.length === 0
-          ? `<tr><td colspan="${8 + mCols.length}" style="text-align:center;color:#64748b;padding:18px;">No matching CSC records found.</td></tr>`
-          : items.map((r, idx) => `
-            <tr>
-              <td>${offset + idx + 1}</td>
-              <td><strong>${escapeHtml(r.cscId)}</strong></td>
-              <td>${escapeHtml(r.districtRaw || r.district)}</td>
-              <td>${escapeHtml(r.block)}</td>
-              <td>${escapeHtml(r.operator)}</td>
-              <td><span class="badge-pill ${r.isAdsk ? 'badge-blue' : 'badge-amber'}">${escapeHtml(r.adskType)}</span></td>
-              ${mCols.map(m => `<td>${fmtNum((r.months && r.months[m]) || 0)}</td>`).join("")}
-              <td><strong>${fmtNum(r.total)}</strong></td>
-              <td>${r.total > 0 ? '<span class="badge-pill badge-green">Active</span>' : '<span class="badge-pill badge-red">Zero</span>'}</td>
-            </tr>
-          `).join("");
+        renderVleTableRows(mCols);
 
         document.getElementById("analyticsVleCountInfo").innerHTML =
           `Showing <strong>${fmtNum(analyticsState.vleTotal)}</strong> matching CSCs | Combined Achievement: <strong>${fmtNum(data.combinedTotal)}</strong>`;
@@ -1359,6 +1385,130 @@
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#dc2626;padding:18px;">${escapeHtml(err.message || String(err))}</td></tr>`;
       }
+    }
+
+    function sortVleTable(key) {
+      if (analyticsState.vleSortKey === key) {
+        analyticsState.vleSortAsc = !analyticsState.vleSortAsc;
+      } else {
+        analyticsState.vleSortKey = key;
+        analyticsState.vleSortAsc = ["cscId", "district", "block", "operator", "adskType"].includes(key);
+      }
+      renderVleTableRows(analyticsState.monthCols || []);
+    }
+
+    function renderVleTableRows(mCols) {
+      const tbody = document.getElementById("analyticsVleTbody");
+      const offset = analyticsState.vleOffset || 0;
+      const items = [...(analyticsState.vleCurrentItems || [])];
+      const sk = analyticsState.vleSortKey || "total";
+      const dir = analyticsState.vleSortAsc ? 1 : -1;
+
+      items.sort((a, b) => {
+        if (["cscId", "district", "block", "operator", "adskType"].includes(sk)) {
+          const va = String(sk === "district" ? (a.districtRaw || a.district) : (a[sk] || ""));
+          const vb = String(sk === "district" ? (b.districtRaw || b.district) : (b[sk] || ""));
+          return va.localeCompare(vb) * dir;
+        }
+        if (sk === "status") {
+          return ((a.total > 0 ? 1 : 0) - (b.total > 0 ? 1 : 0)) * dir;
+        }
+        if (sk.startsWith("month:")) {
+          const mName = sk.slice(6);
+          return (((a.months && a.months[mName]) || 0) - ((b.months && b.months[mName]) || 0)) * dir;
+        }
+        return ((a.total || 0) - (b.total || 0)) * dir;
+      });
+
+      document.getElementById("analyticsVleThead").innerHTML = `<tr>
+        <th>S.No</th>
+        <th onclick="sortVleTable('cscId')">CSC ID ⇅</th>
+        <th onclick="sortVleTable('district')">District ⇅</th>
+        <th onclick="sortVleTable('block')">Block ⇅</th>
+        <th onclick="sortVleTable('operator')">VLE Name ⇅</th>
+        <th onclick="sortVleTable('adskType')">ADSK ⇅</th>
+        ${mCols.map(m => `<th onclick="sortVleTable('month:${escapeHtml(m)}')">${escapeHtml(m)} ⇅</th>`).join("")}
+        <th onclick="sortVleTable('total')">Total ⇅</th>
+        <th onclick="sortVleTable('status')">Status ⇅</th>
+      </tr>`;
+
+      tbody.innerHTML = items.length === 0
+        ? `<tr><td colspan="${8 + mCols.length}" style="text-align:center;color:#64748b;padding:18px;">No matching CSC records found.</td></tr>`
+        : items.map((r, idx) => `
+          <tr>
+            <td>${offset + idx + 1}</td>
+            <td><strong>${escapeHtml(r.cscId)}</strong></td>
+            <td>${escapeHtml(r.districtRaw || r.district)}</td>
+            <td>${escapeHtml(r.block)}</td>
+            <td>${escapeHtml(r.operator)}</td>
+            <td><span class="badge-pill ${r.isAdsk ? 'badge-blue' : 'badge-amber'}">${escapeHtml(r.adskType)}</span></td>
+            ${mCols.map(m => `<td>${fmtNum((r.months && r.months[m]) || 0)}</td>`).join("")}
+            <td><strong>${fmtNum(r.total)}</strong></td>
+            <td>${r.total > 0 ? '<span class="badge-pill badge-green">Active</span>' : '<span class="badge-pill badge-red">Zero</span>'}</td>
+          </tr>
+        `).join("");
+    }
+
+    function exportDistrictSummaryOnlyExcel() {
+      if (!analyticsState.districtSummary.length || typeof XLSX === "undefined") return;
+      const rows = analyticsState.districtSummary.map((r, i) => {
+        const obj = {
+          "S.No": i + 1,
+          "District": r.district,
+          "Total Target": r.target || 0,
+          "Total CSCs": r.totalCscs,
+          "Active CSCs": r.activeCscs,
+          "Zero CSCs": r.zeroCscs,
+          "Active %": Number((r.activePct || 0).toFixed(2))
+        };
+        analyticsState.monthCols.forEach(m => { obj[m] = r.months[m] || 0; });
+        obj["Total Achvmnt"] = r.totalAch;
+        obj["Pending"] = r.pending || 0;
+        obj["Target %"] = Number((r.targetPct || 0).toFixed(2));
+        return obj;
+      });
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "District Summary");
+      XLSX.writeFile(wb, "Labour_eKYC_District_Summary.xlsx");
+    }
+
+    function exportAdskSummaryOnlyExcel() {
+      if (!analyticsState.districtSummary.length || typeof XLSX === "undefined") return;
+      const rows = analyticsState.districtSummary.map((r, i) => ({
+        "S.No": i + 1,
+        "District": r.district,
+        "Total CSCs": r.totalCscs,
+        "ADSK (MOU)": r.adskCount,
+        "ADSK Active": r.adskActive,
+        "ADSK Achvmnt": r.adskAch,
+        "Non-ADSK": r.nonAdskCount,
+        "Non-ADSK Achvmnt": r.nonAdskAch,
+        "ADSK Share %": Number((r.adskSharePct || 0).toFixed(2))
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "ADSK Analysis");
+      XLSX.writeFile(wb, "Labour_eKYC_ADSK_Analysis.xlsx");
+    }
+
+    function exportBlockMonitorExcel() {
+      if (!analyticsState.currentBlocks || !analyticsState.currentBlocks.length || typeof XLSX === "undefined") return;
+      const rows = analyticsState.currentBlocks.map((b, i) => ({
+        "S.No": i + 1,
+        "Block": b.block,
+        "Total CSCs": b.totalCscs,
+        "Active CSCs": b.activeCscs,
+        "Zero CSCs": b.zeroCscs,
+        "Active %": Number((b.activePct || 0).toFixed(2)),
+        "ADSK CSCs": b.adskCount,
+        "Latest Period": b.latestAch,
+        "Total Achvmnt": b.totalAch
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Block Performance");
+      XLSX.writeFile(wb, "Labour_eKYC_Block_Performance.xlsx");
     }
 
     function changeVlePage(delta) {
