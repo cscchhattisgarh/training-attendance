@@ -634,6 +634,20 @@
           </div>
         </div>
 
+        <!-- 2B. Top 10 Performing VLEs -->
+        <div class="analytics-section" style="margin-top:18px;">
+          <div class="analytics-section-title">
+            <span id="analyticsTop10VleTitle">🏅 Top 10 Performing VLEs</span>
+            <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportTop10VlesExcel()">⬇ Export Excel</button>
+          </div>
+          <div class="analytics-table-wrap">
+            <table>
+              <thead id="analyticsTop10VleThead"></thead>
+              <tbody id="analyticsTop10VleTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- 3. Monthly Trend -->
         <div class="analytics-section" style="margin-top:18px;">
           <div class="analytics-section-title">
@@ -672,6 +686,7 @@
                 <tr>
                   <th>S.No</th>
                   <th onclick="sortAdskTable('district')">District ⇅</th>
+                  <th onclick="sortAdskTable('totalAch')">Total Count ⇅</th>
                   <th onclick="sortAdskTable('totalCscs')">Total CSCs ⇅</th>
                   <th onclick="sortAdskTable('adskCount')">ADSK (MOU) ⇅</th>
                   <th onclick="sortAdskTable('adskActive')">ADSK Active ⇅</th>
@@ -788,12 +803,15 @@
         </div>
 
         <div class="actions-group">
+          <button id="selectAllFilteredBtn" type="button" style="background:#0284c7;" onclick="selectAllFilteredReport()">☑ Select All Filtered (0)</button>
+          <button id="clearSelectionBtn" type="button" style="background:#64748b; display:none;" onclick="clearReportSelection()">✖ Clear</button>
           <button id="checkStatusBtn" style="background:#6f42c1;" onclick="checkStatusAndAutoApproveSelected()">🔍 Check Status (Auto-Approve)</button>
           <button id="refreshBtn" class="btn-refresh" onclick="loadData()">↻ Refresh</button>
           <button id="exportBtn" class="btn-export" onclick="exportToExcel()">⬇ Export to Excel</button>
         </div>
       </div>
 
+      <div id="selectionBanner" style="display:none; margin-bottom:10px; padding:9px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; color:#1e40af; font-size:13px; font-weight:600;"></div>
       <div id="statusMsg"></div>
 
       <div class="table-wrap">
@@ -861,6 +879,7 @@
     const PAGE_SIZE = 10;
     let allRecords = [];
     let filteredRecords = [];
+    let selectedReportCscIds = new Set();
     let currentPage = 1;
     let totalRecords = 0;
     let totalPages = 1;
@@ -895,6 +914,10 @@
       kpis: null,
       districtSummary: [],
       blockSummaryByDist: {},
+      topVles: [],
+      topVlesByDist: {},
+      topVleSortKey: "total",
+      topVleSortAsc: false,
       districts: [],
       distSortKey: "targetPct",
       distSortAsc: false,
@@ -945,6 +968,8 @@
         analyticsState.kpis = data.kpis || {};
         analyticsState.districtSummary = data.districtSummary || [];
         analyticsState.blockSummaryByDist = data.blockSummaryByDist || {};
+        analyticsState.topVles = data.topVles || [];
+        analyticsState.topVlesByDist = data.topVlesByDist || {};
         analyticsState.districts = data.districts || [];
         analyticsState.distSortKey = analyticsState.hasTargets ? "targetPct" : "totalAch";
 
@@ -973,6 +998,7 @@
         populateFocusAndVleFilters();
         renderAnalyticsKpis();
         renderTopBottomDistricts();
+        renderTop10VlesTable();
         renderMonthlyTrend();
         renderDistrictSummaryTable();
         renderAdskAnalysisTable();
@@ -1044,6 +1070,92 @@
       };
       document.getElementById("analyticsTop5List").innerHTML = top5.map((r, i) => makeRow(r, i, true)).join("");
       document.getElementById("analyticsBottom5List").innerHTML = bottom5.map((r, i) => makeRow(r, i, false)).join("");
+    }
+
+    function getActiveTop10VlesList() {
+      const base = (analyticsState.isDm && analyticsState.userDistrict && analyticsState.topVlesByDist[analyticsState.userDistrict])
+        ? analyticsState.topVlesByDist[analyticsState.userDistrict]
+        : (analyticsState.topVles || []);
+      const list = [...base];
+      const sk = analyticsState.topVleSortKey || "total";
+      const dir = analyticsState.topVleSortAsc ? 1 : -1;
+      list.sort((a, b) => {
+        if (sk === "operator" || sk === "cscId" || sk === "district" || sk === "block") {
+          return String(a[sk] || "").localeCompare(String(b[sk] || "")) * dir;
+        }
+        if (sk.startsWith("month:")) {
+          const mName = sk.slice(6);
+          return (((a.months && a.months[mName]) || 0) - ((b.months && b.months[mName]) || 0)) * dir;
+        }
+        return ((a[sk] || 0) - (b[sk] || 0)) * dir;
+      });
+      return list;
+    }
+
+    function sortTop10Vles(key) {
+      if (analyticsState.topVleSortKey === key) {
+        analyticsState.topVleSortAsc = !analyticsState.topVleSortAsc;
+      } else {
+        analyticsState.topVleSortKey = key;
+        analyticsState.topVleSortAsc = (key === "operator" || key === "cscId" || key === "district" || key === "block");
+      }
+      renderTop10VlesTable();
+    }
+
+    function renderTop10VlesTable() {
+      const titleEl = document.getElementById("analyticsTop10VleTitle");
+      if (titleEl) {
+        titleEl.textContent = (analyticsState.isDm && analyticsState.userDistrict)
+          ? `🏅 Top 10 Performing VLEs — ${analyticsState.userDistrict}`
+          : "🏅 Top 10 Performing VLEs (Statewide)";
+      }
+      const mCols = analyticsState.monthCols || [];
+      document.getElementById("analyticsTop10VleThead").innerHTML = `<tr>
+        <th>S.No</th>
+        <th onclick="sortTop10Vles('operator')">VLE Name ⇅</th>
+        <th onclick="sortTop10Vles('cscId')">CSC ID ⇅</th>
+        <th onclick="sortTop10Vles('district')">District ⇅</th>
+        <th onclick="sortTop10Vles('block')">Block ⇅</th>
+        ${mCols.map(m => `<th onclick="sortTop10Vles('month:${escapeHtml(m)}')">${escapeHtml(m)} ⇅</th>`).join("")}
+        <th onclick="sortTop10Vles('total')">Total Count ⇅</th>
+      </tr>`;
+
+      const list = getActiveTop10VlesList();
+      document.getElementById("analyticsTop10VleTbody").innerHTML = list.length === 0
+        ? `<tr><td colspan="${6 + mCols.length}" style="text-align:center;color:#64748b;padding:16px;">No VLE records found.</td></tr>`
+        : list.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(r.operator || "-")}</strong></td>
+            <td>${escapeHtml(r.cscId)}</td>
+            <td>${escapeHtml(r.district)}</td>
+            <td>${escapeHtml(r.block || "-")}</td>
+            ${mCols.map(m => `<td>${fmtNum((r.months && r.months[m]) || 0)}</td>`).join("")}
+            <td><strong>${fmtNum(r.total)}</strong></td>
+          </tr>
+        `).join("");
+    }
+
+    function exportTop10VlesExcel() {
+      const list = getActiveTop10VlesList();
+      if (!list.length || typeof XLSX === "undefined") return;
+      const mCols = analyticsState.monthCols || [];
+      const rows = list.map((r, i) => {
+        const obj = {
+          "S.No": i + 1,
+          "VLE Name": r.operator || "-",
+          "CSC ID": r.cscId,
+          "District": r.district,
+          "Block": r.block || "-"
+        };
+        mCols.forEach(m => { obj[m] = (r.months && r.months[m]) || 0; });
+        obj["Total Count"] = r.total || 0;
+        return obj;
+      });
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Top 10 VLEs");
+      XLSX.writeFile(wb, "Labour_eKYC_Top_10_VLEs.xlsx");
     }
 
     function renderMonthlyTrend() {
@@ -1157,6 +1269,7 @@
         <tr class="${isOwn ? 'dm-own-row' : ''}">
           <td>${idx + 1}</td>
           <td><strong>${escapeHtml(r.district)}</strong></td>
+          <td><strong>${fmtNum(r.totalAch)}</strong></td>
           <td>${fmtNum(r.totalCscs)}</td>
           <td>${fmtNum(r.adskCount)}</td>
           <td><span class="badge-pill badge-green">${fmtNum(r.adskActive)}</span></td>
@@ -1478,6 +1591,7 @@
       const rows = analyticsState.districtSummary.map((r, i) => ({
         "S.No": i + 1,
         "District": r.district,
+        "Total Count": r.totalAch,
         "Total CSCs": r.totalCscs,
         "ADSK (MOU)": r.adskCount,
         "ADSK Active": r.adskActive,
@@ -1696,6 +1810,7 @@
       const adskRows = analyticsState.districtSummary.map((r, i) => ({
         "S.No": i + 1,
         "District": r.district,
+        "Total Count": r.totalAch,
         "Total CSCs": r.totalCscs,
         "ADSK (MOU)": r.adskCount,
         "ADSK Active": r.adskActive,
@@ -2051,6 +2166,7 @@
     }
 
     function onFilterChange() {
+      selectedReportCscIds.clear();
       currentPage = 1;
       applyFiltersAndRender();
     }
@@ -2096,6 +2212,49 @@
       renderCurrentPage();
     }
 
+    function getEligibleFilteredCscIds() {
+      const seen = new Set();
+      const out = [];
+      for (let i = 0; i < filteredRecords.length; i++) {
+        const item = filteredRecords[i];
+        const isDone = String(item.status || "").trim().toLowerCase() === "whitelisted";
+        const csc = String(item.cscId || "").trim();
+        if (!isDone && csc && !seen.has(csc)) {
+          seen.add(csc);
+          out.push(csc);
+        }
+      }
+      return out;
+    }
+
+    function updateSelectionBanner() {
+      const eligible = getEligibleFilteredCscIds();
+      const selBtn = document.getElementById("selectAllFilteredBtn");
+      const clearBtn = document.getElementById("clearSelectionBtn");
+      const banner = document.getElementById("selectionBanner");
+      const statusSel = document.getElementById("statusSelect");
+      const statusLabel = statusSel && statusSel.options[statusSel.selectedIndex]
+        ? statusSel.options[statusSel.selectedIndex].text
+        : "Filtered";
+
+      if (selBtn) {
+        selBtn.textContent = `☑ Select All (${statusLabel}: ${eligible.length})`;
+        selBtn.disabled = eligible.length === 0;
+      }
+      if (clearBtn) {
+        clearBtn.style.display = selectedReportCscIds.size > 0 ? "inline-block" : "none";
+      }
+      if (banner) {
+        if (selectedReportCscIds.size > 0) {
+          banner.style.display = "block";
+          banner.textContent = `✅ ${selectedReportCscIds.size} CSC ID(s) selected across all pages. Click "Check Status (Auto-Approve)" to process all selected.`;
+        } else {
+          banner.style.display = "none";
+          banner.textContent = "";
+        }
+      }
+    }
+
     function renderCurrentPage() {
       setMessage("");
       updatePaginationUI();
@@ -2106,42 +2265,95 @@
 
       if (pageItems.length === 0) {
         tbody.innerHTML = '<tr><td colspan="9" class="empty-row">No records found.</td></tr>';
+        const selectAllEl = document.getElementById("selectAllReport");
+        if (selectAllEl) selectAllEl.checked = false;
+        updateSelectionBanner();
         return;
       }
 
-      const selectAllEl = document.getElementById("selectAllReport");
-      if (selectAllEl) selectAllEl.checked = false;
-
       tbody.innerHTML = pageItems.map((item, idx) => {
+        const csc = String(item.cscId || "").trim();
         const isDone = String(item.status || "").trim().toLowerCase() === "whitelisted";
+        const isChecked = !isDone && selectedReportCscIds.has(csc);
         return `
         <tr>
           <td style="text-align: center;">
-            <input type="checkbox" class="report-row-check" value="${escapeHtml(item.cscId)}" ${isDone ? "disabled" : ""} />
+            <input type="checkbox" class="report-row-check" value="${escapeHtml(csc)}" onchange="onReportRowCheckChange(this)" ${isChecked ? "checked" : ""} ${isDone ? "disabled" : ""} />
           </td>
           <td>${offset + idx + 1}</td>
           <td>${escapeHtml(item.district)}</td>
           <td>${escapeHtml(item.block)}</td>
           <td>${escapeHtml(item.gpWard)}</td>
-          <td>${escapeHtml(item.cscId)}</td>
+          <td>${escapeHtml(csc)}</td>
           <td>${escapeHtml(item.name)}</td>
           <td>${escapeHtml(item.mobile)}</td>
           <td>${getStatusBadgeHtml(item.status)}</td>
         </tr>
       `;
       }).join("");
+
+      syncHeaderSelectAllCheckbox();
+      updateSelectionBanner();
+    }
+
+    function syncHeaderSelectAllCheckbox() {
+      const selectAllEl = document.getElementById("selectAllReport");
+      if (!selectAllEl) return;
+      const enabled = Array.from(document.querySelectorAll("#tableBody .report-row-check:not(:disabled)"));
+      selectAllEl.checked = enabled.length > 0 && enabled.every((cb) => cb.checked);
+    }
+
+    function onReportRowCheckChange(cb) {
+      const csc = String(cb.value || "").trim();
+      if (!csc) return;
+      if (cb.checked) selectedReportCscIds.add(csc);
+      else selectedReportCscIds.delete(csc);
+      syncHeaderSelectAllCheckbox();
+      updateSelectionBanner();
     }
 
     function toggleSelectAllReport(checked) {
       document.querySelectorAll("#tableBody .report-row-check:not(:disabled)").forEach((cb) => {
         cb.checked = checked;
+        const csc = String(cb.value || "").trim();
+        if (csc) {
+          if (checked) selectedReportCscIds.add(csc);
+          else selectedReportCscIds.delete(csc);
+        }
       });
+      updateSelectionBanner();
+    }
+
+    function selectAllFilteredReport() {
+      const eligible = getEligibleFilteredCscIds();
+      if (eligible.length === 0) {
+        setMessage("No eligible (non-whitelisted) CSC IDs in current filter.", "error");
+        return;
+      }
+      eligible.forEach((csc) => selectedReportCscIds.add(csc));
+      document.querySelectorAll("#tableBody .report-row-check:not(:disabled)").forEach((cb) => {
+        cb.checked = true;
+      });
+      syncHeaderSelectAllCheckbox();
+      updateSelectionBanner();
+    }
+
+    function clearReportSelection() {
+      selectedReportCscIds.clear();
+      document.querySelectorAll("#tableBody .report-row-check:not(:disabled)").forEach((cb) => {
+        cb.checked = false;
+      });
+      syncHeaderSelectAllCheckbox();
+      updateSelectionBanner();
     }
 
     async function checkStatusAndAutoApproveSelected() {
-      const checkedBoxes = Array.from(document.querySelectorAll("#tableBody .report-row-check:checked:not(:disabled)"));
-      if (checkedBoxes.length === 0) {
-        setMessage("Please select at least one CSC ID using the checkboxes.", "error");
+      const cscList = Array.from(selectedReportCscIds);
+      if (cscList.length === 0) {
+        setMessage("Please select at least one CSC ID using the checkboxes or 'Select All' button.", "error");
+        return;
+      }
+      if (cscList.length > 20 && !confirm(`Check Status & Auto-Approve ${cscList.length} selected CSC IDs? Isme thoda samay lag sakta hai.`)) {
         return;
       }
 
@@ -2153,9 +2365,9 @@
       let notRegCount = 0;
       let failCount = 0;
 
-      for (let i = 0; i < checkedBoxes.length; i++) {
-        const cscId = checkedBoxes[i].value.trim();
-        setLoading(true, `Checking & Auto-Approving ${i + 1} of ${checkedBoxes.length} (${cscId})...`);
+      for (let i = 0; i < cscList.length; i++) {
+        const cscId = cscList[i];
+        setLoading(true, `Checking & Auto-Approving ${i + 1} of ${cscList.length} (${cscId})...`);
         try {
           const res = await fetch(WORKER_URL, {
             method: "POST",
@@ -2173,8 +2385,10 @@
 
           if (data.success && newStatus === "Whitelisted") {
             whitelistedCount++;
+            selectedReportCscIds.delete(cscId);
           } else if (newStatus === "Not Registered") {
             notRegCount++;
+            selectedReportCscIds.delete(cscId);
           } else {
             failCount++;
           }
