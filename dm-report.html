@@ -783,7 +783,7 @@
           <!-- ADSK vs Non-ADSK Comparison -->
           <div class="analytics-section">
             <div class="analytics-section-title">
-              <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis</span>
+              <span id="adskVsNonAdskTitle">🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis</span>
               <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportAdskSummaryOnlyExcel()">⬇ Export Excel</button>
             </div>
             <div class="analytics-table-wrap">
@@ -803,6 +803,37 @@
                   </tr>
                 </thead>
                 <tbody id="analyticsAdskTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Block-wise ADSK Training & Performance -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span id="adskBlockTitle">📍 Block-wise ADSK Training &amp; eKYC Performance</span>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select id="adskBlockDistSelect" onchange="renderAdskBlockTable()" style="padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600;">
+                  <option value="ALL">All Districts (Top Blocks)</option>
+                </select>
+                <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportAdskBlockExcel()">⬇ Export Excel</button>
+              </div>
+            </div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th onclick="sortAdskBlockTable('block')">Block ⇅</th>
+                    <th onclick="sortAdskBlockTable('totalAdsk')">Total ADSK ⇅</th>
+                    <th onclick="sortAdskBlockTable('trainedAdsk')">Training Attended ⇅</th>
+                    <th onclick="sortAdskBlockTable('untrainedAdsk')">Training Pending ⇅</th>
+                    <th onclick="sortAdskBlockTable('trainingPct')">Training % ⇅</th>
+                    <th onclick="sortAdskBlockTable('activeAdsk')">Working ADSK ⇅</th>
+                    <th onclick="sortAdskBlockTable('zeroAdsk')">Zero Work ⇅</th>
+                    <th onclick="sortAdskBlockTable('totalAch')">Total eKYC Count ⇅</th>
+                  </tr>
+                </thead>
+                <tbody id="adskBlockTbody"></tbody>
               </table>
             </div>
           </div>
@@ -1040,6 +1071,10 @@
       topVleSortKey: "total",
       topVleSortAsc: false,
       adskDistrictSummary: [],
+      adskBlockByDist: {},
+      adskBlockSortKey: "totalAch",
+      adskBlockSortAsc: false,
+      currentAdskBlocks: [],
       adskMasterSortKey: "totalAch",
       adskMasterSortAsc: false,
       adskVleLoaded: false,
@@ -1103,6 +1138,7 @@
         analyticsState.topVles = data.topVles || [];
         analyticsState.topVlesByDist = data.topVlesByDist || {};
         analyticsState.adskDistrictSummary = data.adskDistrictSummary || [];
+        analyticsState.adskBlockByDist = data.adskBlockByDist || {};
         analyticsState.adskVleLoaded = false;
         analyticsState.districts = data.districts || [];
         analyticsState.distSortKey = analyticsState.hasTargets ? "targetPct" : "totalAch";
@@ -1137,6 +1173,7 @@
         renderDistrictSummaryTable();
         renderAdskAnalysisTable();
         renderAdskHubSummary();
+        renderAdskBlockTable();
         renderBlockMonitor();
         loadAiDistrictGuidance();
         await loadVleDrilldownPage(1);
@@ -1391,7 +1428,17 @@
     }
 
     function renderAdskAnalysisTable() {
-      const rows = [...(analyticsState.districtSummary || [])];
+      const isDm = analyticsState.isDm && analyticsState.userDistrict;
+      const titleEl = document.getElementById("adskVsNonAdskTitle");
+      if (titleEl) {
+        titleEl.textContent = isDm
+          ? `🏢 ADSK (MOU Completed) vs Non-ADSK Analysis (${analyticsState.userDistrict})`
+          : "🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis";
+      }
+      const baseRows = analyticsState.districtSummary || [];
+      const rows = isDm
+        ? baseRows.filter(r => r.district === analyticsState.userDistrict)
+        : [...baseRows];
       const sk = analyticsState.adskSortKey || "adskAch";
       const dir = analyticsState.adskSortAsc ? 1 : -1;
       rows.sort((a, b) => {
@@ -1399,7 +1446,7 @@
         return ((a[sk] || 0) - (b[sk] || 0)) * dir;
       });
       document.getElementById("analyticsAdskTbody").innerHTML = rows.map((r, idx) => {
-        const isOwn = analyticsState.isDm && r.district === analyticsState.userDistrict;
+        const isOwn = isDm && r.district === analyticsState.userDistrict;
         return `
         <tr class="${isOwn ? 'dm-own-row' : ''}">
           <td>${idx + 1}</td>
@@ -1414,6 +1461,86 @@
           <td>${Number(r.adskSharePct || 0).toFixed(1)}%</td>
         </tr>`;
       }).join("");
+    }
+
+    function sortAdskBlockTable(key) {
+      if (analyticsState.adskBlockSortKey === key) {
+        analyticsState.adskBlockSortAsc = !analyticsState.adskBlockSortAsc;
+      } else {
+        analyticsState.adskBlockSortKey = key;
+        analyticsState.adskBlockSortAsc = (key === "block");
+      }
+      renderAdskBlockTable();
+    }
+
+    function renderAdskBlockTable() {
+      const isDm = analyticsState.isDm && analyticsState.userDistrict;
+      const sel = document.getElementById("adskBlockDistSelect");
+      const chosen = isDm ? analyticsState.userDistrict : ((sel && sel.value) || "ALL");
+      const titleEl = document.getElementById("adskBlockTitle");
+      if (titleEl) {
+        titleEl.textContent = (chosen && chosen !== "ALL")
+          ? `📍 Block-wise ADSK Training & eKYC Performance — ${chosen}`
+          : "📍 Block-wise ADSK Training & eKYC Performance (All Districts)";
+      }
+
+      let blocks = [];
+      if (chosen === "ALL") {
+        Object.keys(analyticsState.adskBlockByDist || {}).forEach(d => {
+          (analyticsState.adskBlockByDist[d] || []).forEach(b => {
+            blocks.push({ ...b, block: `${b.block} (${d})` });
+          });
+        });
+      } else {
+        blocks = [...((analyticsState.adskBlockByDist && analyticsState.adskBlockByDist[chosen]) || [])];
+      }
+
+      const sk = analyticsState.adskBlockSortKey || "totalAch";
+      const dir = analyticsState.adskBlockSortAsc ? 1 : -1;
+      blocks.sort((a, b) => {
+        if (sk === "block") return String(a.block || "").localeCompare(String(b.block || "")) * dir;
+        return ((a[sk] || 0) - (b[sk] || 0)) * dir;
+      });
+      if (chosen === "ALL" && blocks.length > 50) blocks = blocks.slice(0, 50);
+      analyticsState.currentAdskBlocks = blocks;
+
+      const tbody = document.getElementById("adskBlockTbody");
+      if (!tbody) return;
+      tbody.innerHTML = blocks.length === 0
+        ? '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px;">No block-wise ADSK records found.</td></tr>'
+        : blocks.map((b, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(b.block)}</strong></td>
+            <td>${fmtNum(b.totalAdsk)}</td>
+            <td><span class="badge-pill badge-green">${fmtNum(b.trainedAdsk)}</span></td>
+            <td><span class="badge-pill ${b.untrainedAdsk > 0 ? 'badge-red' : 'badge-blue'}">${fmtNum(b.untrainedAdsk)}</span></td>
+            <td><strong>${Number(b.trainingPct || 0).toFixed(1)}%</strong></td>
+            <td>${fmtNum(b.activeAdsk)}</td>
+            <td>${fmtNum(b.zeroAdsk)}</td>
+            <td><strong>${fmtNum(b.totalAch)}</strong></td>
+          </tr>
+        `).join("");
+    }
+
+    function exportAdskBlockExcel() {
+      const list = analyticsState.currentAdskBlocks || [];
+      if (!list.length || typeof XLSX === "undefined") return;
+      const rows = list.map((b, i) => ({
+        "S.No": i + 1,
+        "Block": b.block,
+        "Total ADSK": b.totalAdsk || 0,
+        "Training Attended": b.trainedAdsk || 0,
+        "Training Pending": b.untrainedAdsk || 0,
+        "Training %": Number((b.trainingPct || 0).toFixed(2)),
+        "Working ADSK": b.activeAdsk || 0,
+        "Zero Work": b.zeroAdsk || 0,
+        "Total eKYC Count": b.totalAch || 0
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Block ADSK Report");
+      XLSX.writeFile(wb, "Labour_eKYC_Block_ADSK_Report.xlsx");
     }
 
     function sortAdskMasterTable(key) {
@@ -1731,6 +1858,7 @@
       const aiSel = document.getElementById("aiFocusDistSelect");
       const blkSel = document.getElementById("blockMonitorDistSelect");
       const adskSel = document.getElementById("adskVleDistFilter");
+      const adskBlkSel = document.getElementById("adskBlockDistSelect");
 
       if (analyticsState.isDm && analyticsState.userDistrict) {
         const lockedOpt = `<option value="${escapeHtml(analyticsState.userDistrict)}">${escapeHtml(analyticsState.userDistrict)} (Locked)</option>`;
@@ -1752,6 +1880,11 @@
           adskSel.value = analyticsState.userDistrict;
           adskSel.disabled = true;
         }
+        if (adskBlkSel) {
+          adskBlkSel.innerHTML = lockedOpt;
+          adskBlkSel.value = analyticsState.userDistrict;
+          adskBlkSel.disabled = true;
+        }
         document.getElementById("vleDrilldownTitle").textContent = `🔎 CSC / VLE Performance Drilldown (${analyticsState.userDistrict})`;
         const adskTitle = document.getElementById("adskVleTrackerTitle");
         if (adskTitle) adskTitle.textContent = `🧑‍💼 ADSK VLE-wise Training & Work Tracker (${analyticsState.userDistrict})`;
@@ -1772,6 +1905,11 @@
         if (adskSel) {
           adskSel.disabled = false;
           adskSel.innerHTML = `<option value="">All Districts (${dists.length})</option>` +
+            dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+        }
+        if (adskBlkSel) {
+          adskBlkSel.disabled = false;
+          adskBlkSel.innerHTML = `<option value="ALL">All Districts (Top Blocks)</option>` +
             dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
         }
         document.getElementById("vleDrilldownTitle").textContent = "🔎 CSC / VLE Performance Drilldown (All Districts)";
@@ -2067,7 +2205,11 @@
 
     function exportAdskSummaryOnlyExcel() {
       if (!analyticsState.districtSummary.length || typeof XLSX === "undefined") return;
-      const rows = analyticsState.districtSummary.map((r, i) => ({
+      const isDm = analyticsState.isDm && analyticsState.userDistrict;
+      const list = isDm
+        ? analyticsState.districtSummary.filter(r => r.district === analyticsState.userDistrict)
+        : analyticsState.districtSummary;
+      const rows = list.map((r, i) => ({
         "S.No": i + 1,
         "District": r.district,
         "Total Count": r.totalAch,
