@@ -344,6 +344,35 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .btn-action-purple:hover { background: #5b21b6 !important; transform: translateY(-1px); }
+    .submod-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .submod-btn {
+      flex: 1 1 180px;
+      background: #ffffff;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .submod-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .submod-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+    }
     .analytics-section {
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
@@ -619,161 +648,253 @@
       </div>
 
       <div id="analyticsDashboard" style="display:none;">
-        <!-- 1. KPI Cards (Statewide Summary) -->
-        <div class="kpi-grid" id="analyticsKpiGrid"></div>
-
-        <!-- 2. Top 5 vs Bottom 5 Districts -->
-        <div class="dual-grid">
-          <div class="analytics-section" style="margin-bottom:0;">
-            <div class="analytics-section-title" id="analyticsTop5Title">🏆 Top 5 Performing Districts</div>
-            <ul class="rank-list" id="analyticsTop5List"></ul>
-          </div>
-          <div class="analytics-section" style="margin-bottom:0;">
-            <div class="analytics-section-title" id="analyticsBottom5Title">⚠️ Bottom 5 Districts (Need Focus)</div>
-            <ul class="rank-list" id="analyticsBottom5List"></ul>
-          </div>
+        <!-- Horizontal Sub-Module Navigation -->
+        <div class="submod-bar">
+          <button type="button" class="submod-btn active" id="subModBtnOverview" onclick="switchAnalyticsSubModule('overview')">📊 Overview &amp; AI Advisor</button>
+          <button type="button" class="submod-btn" id="subModBtnDistrict" onclick="switchAnalyticsSubModule('district')">🏛️ District &amp; Block Summary</button>
+          <button type="button" class="submod-btn" id="subModBtnAdsk" onclick="switchAnalyticsSubModule('adsk')">🏢 ADSK VLE Hub</button>
+          <button type="button" class="submod-btn" id="subModBtnVle" onclick="switchAnalyticsSubModule('vle')">🔎 VLE Performance &amp; Top 10</button>
         </div>
 
-        <!-- 2B. Top 10 Performing VLEs -->
-        <div class="analytics-section" style="margin-top:18px;">
-          <div class="analytics-section-title">
-            <span id="analyticsTop10VleTitle">🏅 Top 10 Performing VLEs</span>
-            <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportTop10VlesExcel()">⬇ Export Excel</button>
-          </div>
-          <div class="analytics-table-wrap">
-            <table>
-              <thead id="analyticsTop10VleThead"></thead>
-              <tbody id="analyticsTop10VleTbody"></tbody>
-            </table>
-          </div>
-        </div>
+        <!-- SUB-MODULE 1: OVERVIEW & AI -->
+        <div id="subModOverview">
+          <!-- 1. KPI Cards (Statewide Summary) -->
+          <div class="kpi-grid" id="analyticsKpiGrid"></div>
 
-        <!-- 3. Monthly Trend -->
-        <div class="analytics-section" style="margin-top:18px;">
-          <div class="analytics-section-title">
-            <span>📅 Month-wise Achievement Trend (Statewide)</span>
-            <span id="analyticsTrendMeta" style="font-size:12px; font-weight:600; color:#475569;"></span>
-          </div>
-          <div class="month-bars" id="analyticsMonthBars"></div>
-        </div>
-
-        <!-- 4. Full District Summary Report (Statewide) -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span>📊 District-wise Target vs Achievement Summary</span>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:7px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
-              <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportDistrictSummaryOnlyExcel()">⬇ Export Excel</button>
+          <!-- 2. Top 5 vs Bottom 5 Districts -->
+          <div class="dual-grid">
+            <div class="analytics-section" style="margin-bottom:0;">
+              <div class="analytics-section-title" id="analyticsTop5Title">🏆 Top 5 Performing Districts</div>
+              <ul class="rank-list" id="analyticsTop5List"></ul>
+            </div>
+            <div class="analytics-section" style="margin-bottom:0;">
+              <div class="analytics-section-title" id="analyticsBottom5Title">⚠️ Bottom 5 Districts (Need Focus)</div>
+              <ul class="rank-list" id="analyticsBottom5List"></ul>
             </div>
           </div>
-          <div class="analytics-table-wrap">
-            <table id="analyticsDistTable">
-              <thead id="analyticsDistThead"></thead>
-              <tbody id="analyticsDistTbody"></tbody>
-            </table>
+
+          <!-- 3. Monthly Trend -->
+          <div class="analytics-section" style="margin-top:18px;">
+            <div class="analytics-section-title">
+              <span>📅 Month-wise Achievement Trend (Statewide)</span>
+              <span id="analyticsTrendMeta" style="font-size:12px; font-weight:600; color:#475569;"></span>
+            </div>
+            <div class="month-bars" id="analyticsMonthBars"></div>
+          </div>
+
+          <!-- 4. AI District Performance Advisor & Field Guidance -->
+          <div class="ai-guidance-box">
+            <div class="analytics-section-title" style="border-bottom-color:#c7d2fe;">
+              <span>🤖 AI District Performance Advisor &amp; Field Guidance</span>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span id="aiSourceBadge" class="badge-pill badge-blue">Analyzing...</span>
+                <select id="aiFocusDistSelect" onchange="onFocusDistrictChange()" style="padding:7px 10px; border:1.5px solid #818cf8; border-radius:8px; font-size:13px; font-weight:600; background:#fff;">
+                  <option value="ALL STATE">All State Overview</option>
+                </select>
+                <button type="button" id="aiRefreshBtn" class="btn-action-purple" onclick="loadAiDistrictGuidance()">✨ Refresh AI Guidance</button>
+              </div>
+            </div>
+            <div id="aiGuidanceBody" class="ai-guidance-body">AI Advisor aapke report ka vishleshan kar raha hai...</div>
           </div>
         </div>
 
-        <!-- 5. ADSK vs Non-ADSK Breakdown (Statewide) -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis</span>
-            <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportAdskSummaryOnlyExcel()">⬇ Export Excel</button>
+        <!-- SUB-MODULE 2: DISTRICT & BLOCK SUMMARY -->
+        <div id="subModDistrict" style="display:none;">
+          <!-- Full District Summary Report (Statewide) -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span>📊 District-wise Target vs Achievement Summary</span>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input type="text" id="analyticsDistSearch" placeholder="Filter district..." oninput="renderDistrictSummaryTable()" style="padding:7px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+                <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportDistrictSummaryOnlyExcel()">⬇ Export Excel</button>
+              </div>
+            </div>
+            <div class="analytics-table-wrap">
+              <table id="analyticsDistTable">
+                <thead id="analyticsDistThead"></thead>
+                <tbody id="analyticsDistTbody"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="analytics-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>S.No</th>
-                  <th onclick="sortAdskTable('district')">District ⇅</th>
-                  <th onclick="sortAdskTable('totalAch')">Total Count ⇅</th>
-                  <th onclick="sortAdskTable('totalCscs')">Total CSCs ⇅</th>
-                  <th onclick="sortAdskTable('adskCount')">ADSK (MOU) ⇅</th>
-                  <th onclick="sortAdskTable('adskActive')">ADSK Active ⇅</th>
-                  <th onclick="sortAdskTable('adskAch')">ADSK Achvmnt ⇅</th>
-                  <th onclick="sortAdskTable('nonAdskCount')">Non-ADSK ⇅</th>
-                  <th onclick="sortAdskTable('nonAdskAch')">Non-ADSK Achvmnt ⇅</th>
-                  <th onclick="sortAdskTable('adskSharePct')">ADSK Share % ⇅</th>
-                </tr>
-              </thead>
-              <tbody id="analyticsAdskTbody"></tbody>
-            </table>
+
+          <!-- Block-wise Field Performance Monitor -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span id="blockMonitorTitle">📍 Block-wise Field Performance Monitor</span>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select id="blockMonitorDistSelect" onchange="renderBlockMonitor()" style="padding:7px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600;">
+                  <option value="ALL STATE">All State (Top Lagging Blocks)</option>
+                </select>
+                <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportBlockMonitorExcel()">⬇ Export Excel</button>
+              </div>
+            </div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th onclick="sortBlockTable('block')">Block ⇅</th>
+                    <th onclick="sortBlockTable('totalCscs')">Total CSCs ⇅</th>
+                    <th onclick="sortBlockTable('activeCscs')">Active CSCs ⇅</th>
+                    <th onclick="sortBlockTable('zeroCscs')">Zero CSCs ⇅</th>
+                    <th onclick="sortBlockTable('activePct')">Active % ⇅</th>
+                    <th onclick="sortBlockTable('adskCount')">ADSK CSCs ⇅</th>
+                    <th onclick="sortBlockTable('latestAch')">Latest Period ⇅</th>
+                    <th onclick="sortBlockTable('totalAch')">Total Achvmnt ⇅</th>
+                  </tr>
+                </thead>
+                <tbody id="analyticsBlockTbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        <!-- 6. AI District Performance Advisor & Field Guidance -->
-        <div class="ai-guidance-box">
-          <div class="analytics-section-title" style="border-bottom-color:#c7d2fe;">
-            <span>🤖 AI District Performance Advisor &amp; Field Guidance</span>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span id="aiSourceBadge" class="badge-pill badge-blue">Analyzing...</span>
-              <select id="aiFocusDistSelect" onchange="onFocusDistrictChange()" style="padding:7px 10px; border:1.5px solid #818cf8; border-radius:8px; font-size:13px; font-weight:600; background:#fff;">
-                <option value="ALL STATE">All State Overview</option>
+        <!-- SUB-MODULE 3: ADSK VLE HUB -->
+        <div id="subModAdsk" style="display:none;">
+          <!-- ADSK KPIs -->
+          <div class="kpi-grid" id="adskKpiGrid"></div>
+
+          <!-- District-wise ADSK Training & Performance Summary -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span id="adskTrainingSummaryTitle">🎓 District-wise ADSK Training &amp; eKYC Performance</span>
+              <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportAdskTrainingSummaryExcel()">⬇ Export Excel</button>
+            </div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th onclick="sortAdskMasterTable('district')">District ⇅</th>
+                    <th onclick="sortAdskMasterTable('totalAdsk')">Total ADSK ⇅</th>
+                    <th onclick="sortAdskMasterTable('trainedAdsk')">Training Attended ⇅</th>
+                    <th onclick="sortAdskMasterTable('untrainedAdsk')">Training Pending ⇅</th>
+                    <th onclick="sortAdskMasterTable('trainingPct')">Training % ⇅</th>
+                    <th onclick="sortAdskMasterTable('activeAdsk')">Working ADSK ⇅</th>
+                    <th onclick="sortAdskMasterTable('zeroAdsk')">Zero Work ⇅</th>
+                    <th onclick="sortAdskMasterTable('totalAch')">Total eKYC Count ⇅</th>
+                  </tr>
+                </thead>
+                <tbody id="adskMasterDistTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADSK vs Non-ADSK Comparison -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span>🏢 District-wise ADSK (MOU Completed) vs Non-ADSK Analysis</span>
+              <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportAdskSummaryOnlyExcel()">⬇ Export Excel</button>
+            </div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th onclick="sortAdskTable('district')">District ⇅</th>
+                    <th onclick="sortAdskTable('totalAch')">Total Count ⇅</th>
+                    <th onclick="sortAdskTable('totalCscs')">Total CSCs ⇅</th>
+                    <th onclick="sortAdskTable('adskCount')">ADSK (MOU) ⇅</th>
+                    <th onclick="sortAdskTable('adskActive')">ADSK Active ⇅</th>
+                    <th onclick="sortAdskTable('adskAch')">ADSK Achvmnt ⇅</th>
+                    <th onclick="sortAdskTable('nonAdskCount')">Non-ADSK ⇅</th>
+                    <th onclick="sortAdskTable('nonAdskAch')">Non-ADSK Achvmnt ⇅</th>
+                    <th onclick="sortAdskTable('adskSharePct')">ADSK Share % ⇅</th>
+                  </tr>
+                </thead>
+                <tbody id="analyticsAdskTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADSK VLE-wise Detailed Tracker -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span id="adskVleTrackerTitle">🧑‍💼 ADSK VLE-wise Training &amp; Work Tracker</span>
+              <button type="button" class="btn-action-green" style="padding:8px 14px; font-size:12.5px;" onclick="exportAdskVlesExcel()">⬇ Export ADSK VLEs</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <select id="adskVleDistFilter" onchange="loadAdskVlePage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600;">
+                <option value="">All Districts</option>
               </select>
-              <button type="button" id="aiRefreshBtn" class="btn-action-purple" onclick="loadAiDistrictGuidance()">✨ Refresh AI Guidance</button>
+              <select id="adskVleTrainFilter" onchange="loadAdskVlePage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;">
+                <option value="all">Training: All</option>
+                <option value="untrained">Training Pending (Not Attended)</option>
+                <option value="trained">Training Attended</option>
+              </select>
+              <select id="adskVleWorkFilter" onchange="loadAdskVlePage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;">
+                <option value="all">Work: All</option>
+                <option value="working">Working (&gt; 0 eKYC)</option>
+                <option value="zero">Zero Work (0 eKYC)</option>
+              </select>
+              <input type="text" id="adskVleSearch" placeholder="Search CSC ID / VLE / Block / GP..." oninput="debouncedAdskVleSearch()" style="flex:1; min-width:200px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+            </div>
+            <div id="adskVleCountInfo" style="font-size:13px; color:#334155; margin-bottom:8px;"></div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead id="adskVleThead"></thead>
+                <tbody id="adskVleTbody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
+              <span id="adskVlePageInfo" style="font-weight:600; color:#334155;"></span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" id="adskVlePrevBtn" onclick="changeAdskVlePage(-1)">◀ Prev</button>
+                <button type="button" class="btn-secondary" id="adskVleNextBtn" onclick="changeAdskVlePage(1)">Next ▶</button>
+              </div>
             </div>
           </div>
-          <div id="aiGuidanceBody" class="ai-guidance-body">AI Advisor aapke report ka vishleshan kar raha hai...</div>
         </div>
 
-        <!-- 7. Block-wise Field Performance Monitor -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span id="blockMonitorTitle">📍 Block-wise Field Performance Monitor</span>
-            <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportBlockMonitorExcel()">⬇ Export Excel</button>
+        <!-- SUB-MODULE 4: VLE PERFORMANCE & TOP 10 -->
+        <div id="subModVle" style="display:none;">
+          <!-- Top 10 Performing VLEs -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span id="analyticsTop10VleTitle">🏅 Top 10 Performing VLEs</span>
+              <button type="button" class="btn-action-green" style="padding:7px 13px; font-size:12.5px;" onclick="exportTop10VlesExcel()">⬇ Export Excel</button>
+            </div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead id="analyticsTop10VleThead"></thead>
+                <tbody id="analyticsTop10VleTbody"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="analytics-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>S.No</th>
-                  <th onclick="sortBlockTable('block')">Block ⇅</th>
-                  <th onclick="sortBlockTable('totalCscs')">Total CSCs ⇅</th>
-                  <th onclick="sortBlockTable('activeCscs')">Active CSCs ⇅</th>
-                  <th onclick="sortBlockTable('zeroCscs')">Zero CSCs ⇅</th>
-                  <th onclick="sortBlockTable('activePct')">Active % ⇅</th>
-                  <th onclick="sortBlockTable('adskCount')">ADSK CSCs ⇅</th>
-                  <th onclick="sortBlockTable('latestAch')">Latest Period ⇅</th>
-                  <th onclick="sortBlockTable('totalAch')">Total Achvmnt ⇅</th>
-                </tr>
-              </thead>
-              <tbody id="analyticsBlockTbody"></tbody>
-            </table>
-          </div>
-        </div>
 
-        <!-- 8. CSC / VLE Performance Drilldown (DM locked to own district) -->
-        <div class="analytics-section">
-          <div class="analytics-section-title">
-            <span id="vleDrilldownTitle">🔎 CSC / VLE Performance Drilldown</span>
-            <button type="button" class="btn-action-green" style="padding:8px 14px; font-size:12.5px;" onclick="exportFilteredVleExcel()">⬇ Export Filtered CSCs</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <select id="analyticsVleDistFilter" onchange="loadVleDrilldownPage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600;">
-              <option value="">All Districts</option>
-            </select>
-            <select id="analyticsVleSegFilter" onchange="loadVleDrilldownPage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;">
-              <option value="all">All Segments</option>
-              <option value="zero">Zero Activity (0) — Priority Follow-up</option>
-              <option value="active">Active (1 - 99)</option>
-              <option value="top100">Top Performers (100+)</option>
-              <option value="adsk">ADSK (MOU Completed)</option>
-              <option value="non_adsk">Non-ADSK</option>
-            </select>
-            <input type="text" id="analyticsVleSearch" placeholder="Search CSC ID / VLE / Block..." oninput="debouncedVleSearch()" style="flex:1; min-width:200px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
-          </div>
-          <div id="analyticsVleCountInfo" style="font-size:13px; color:#334155; margin-bottom:8px;"></div>
-          <div class="analytics-table-wrap">
-            <table>
-              <thead id="analyticsVleThead"></thead>
-              <tbody id="analyticsVleTbody"></tbody>
-            </table>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
-            <span id="analyticsVlePageInfo" style="font-weight:600; color:#334155;"></span>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn-secondary" id="analyticsVlePrevBtn" onclick="changeVlePage(-1)">◀ Prev</button>
-              <button type="button" class="btn-secondary" id="analyticsVleNextBtn" onclick="changeVlePage(1)">Next ▶</button>
+          <!-- CSC / VLE Performance Drilldown (DM locked to own district) -->
+          <div class="analytics-section">
+            <div class="analytics-section-title">
+              <span id="vleDrilldownTitle">🔎 CSC / VLE Performance Drilldown</span>
+              <button type="button" class="btn-action-green" style="padding:8px 14px; font-size:12.5px;" onclick="exportFilteredVleExcel()">⬇ Export Filtered CSCs</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <select id="analyticsVleDistFilter" onchange="loadVleDrilldownPage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-weight:600;">
+                <option value="">All Districts</option>
+              </select>
+              <select id="analyticsVleSegFilter" onchange="loadVleDrilldownPage(1)" style="padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;">
+                <option value="all">All Segments</option>
+                <option value="zero">Zero Activity (0) — Priority Follow-up</option>
+                <option value="active">Active (1 - 99)</option>
+                <option value="top100">Top Performers (100+)</option>
+                <option value="adsk">ADSK (MOU Completed)</option>
+                <option value="non_adsk">Non-ADSK</option>
+              </select>
+              <input type="text" id="analyticsVleSearch" placeholder="Search CSC ID / VLE / Block..." oninput="debouncedVleSearch()" style="flex:1; min-width:200px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+            </div>
+            <div id="analyticsVleCountInfo" style="font-size:13px; color:#334155; margin-bottom:8px;"></div>
+            <div class="analytics-table-wrap">
+              <table>
+                <thead id="analyticsVleThead"></thead>
+                <tbody id="analyticsVleTbody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
+              <span id="analyticsVlePageInfo" style="font-weight:600; color:#334155;"></span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" id="analyticsVlePrevBtn" onclick="changeVlePage(-1)">◀ Prev</button>
+                <button type="button" class="btn-secondary" id="analyticsVleNextBtn" onclick="changeVlePage(1)">Next ▶</button>
+              </div>
             </div>
           </div>
         </div>
@@ -918,6 +1039,17 @@
       topVlesByDist: {},
       topVleSortKey: "total",
       topVleSortAsc: false,
+      adskDistrictSummary: [],
+      adskMasterSortKey: "totalAch",
+      adskMasterSortAsc: false,
+      adskVleLoaded: false,
+      adskVlePage: 1,
+      adskVlePageSize: 50,
+      adskVleTotal: 0,
+      adskVleSortKey: "total",
+      adskVleSortAsc: false,
+      adskVleCurrentItems: [],
+      adskVleSearchTimer: null,
       districts: [],
       distSortKey: "targetPct",
       distSortAsc: false,
@@ -970,6 +1102,8 @@
         analyticsState.blockSummaryByDist = data.blockSummaryByDist || {};
         analyticsState.topVles = data.topVles || [];
         analyticsState.topVlesByDist = data.topVlesByDist || {};
+        analyticsState.adskDistrictSummary = data.adskDistrictSummary || [];
+        analyticsState.adskVleLoaded = false;
         analyticsState.districts = data.districts || [];
         analyticsState.distSortKey = analyticsState.hasTargets ? "targetPct" : "totalAch";
 
@@ -1002,6 +1136,7 @@
         renderMonthlyTrend();
         renderDistrictSummaryTable();
         renderAdskAnalysisTable();
+        renderAdskHubSummary();
         renderBlockMonitor();
         loadAiDistrictGuidance();
         await loadVleDrilldownPage(1);
@@ -1281,20 +1416,345 @@
       }).join("");
     }
 
+    function sortAdskMasterTable(key) {
+      if (analyticsState.adskMasterSortKey === key) {
+        analyticsState.adskMasterSortAsc = !analyticsState.adskMasterSortAsc;
+      } else {
+        analyticsState.adskMasterSortKey = key;
+        analyticsState.adskMasterSortAsc = (key === "district");
+      }
+      renderAdskHubSummary();
+    }
+
+    function renderAdskHubSummary() {
+      const allRows = analyticsState.adskDistrictSummary || [];
+      const isDm = analyticsState.isDm && analyticsState.userDistrict;
+      const scopedRows = isDm
+        ? allRows.filter(r => r.district === analyticsState.userDistrict)
+        : allRows;
+
+      let totalAdsk = 0, trainedAdsk = 0, untrainedAdsk = 0, activeAdsk = 0, zeroAdsk = 0, totalAch = 0;
+      scopedRows.forEach(r => {
+        totalAdsk += r.totalAdsk || 0;
+        trainedAdsk += r.trainedAdsk || 0;
+        untrainedAdsk += r.untrainedAdsk || 0;
+        activeAdsk += r.activeAdsk || 0;
+        zeroAdsk += r.zeroAdsk || 0;
+        totalAch += r.totalAch || 0;
+      });
+      const trainPct = totalAdsk > 0 ? (trainedAdsk / totalAdsk) * 100 : 0;
+      const workPct = totalAdsk > 0 ? (activeAdsk / totalAdsk) * 100 : 0;
+
+      const kpiGrid = document.getElementById("adskKpiGrid");
+      if (kpiGrid) {
+        const cards = [
+          { cls: "purple", label: isDm ? `${analyticsState.userDistrict} Total ADSK` : "State Total ADSK VLEs", val: fmtNum(totalAdsk), sub: isDm ? "District Master ADSK" : `Across ${scopedRows.length} Districts` },
+          { cls: "green", label: "Training Attended", val: fmtNum(trainedAdsk), sub: `Attendance Rate: ${trainPct.toFixed(1)}%` },
+          { cls: "rose", label: "Training Pending", val: fmtNum(untrainedAdsk), sub: "Not yet attended training" },
+          { cls: "amber", label: "Working ADSK (>0 eKYC)", val: fmtNum(activeAdsk), sub: `Active: ${workPct.toFixed(1)}% | Zero Work: ${fmtNum(zeroAdsk)}` },
+          { cls: "", label: "ADSK Total eKYC Count", val: fmtNum(totalAch), sub: "Cumulative eKYC by ADSK" }
+        ];
+        kpiGrid.innerHTML = cards.map(c => `
+          <div class="kpi-card ${c.cls}">
+            <div class="kpi-label">${escapeHtml(c.label)}</div>
+            <div class="kpi-value">${escapeHtml(c.val)}</div>
+            <div class="kpi-sub">${escapeHtml(c.sub)}</div>
+          </div>
+        `).join("");
+      }
+
+      const titleEl = document.getElementById("adskTrainingSummaryTitle");
+      if (titleEl) {
+        titleEl.textContent = isDm
+          ? `🎓 ADSK Training & eKYC Performance (${analyticsState.userDistrict})`
+          : "🎓 District-wise ADSK Training & eKYC Performance";
+      }
+
+      const list = [...scopedRows];
+      const sk = analyticsState.adskMasterSortKey || "totalAch";
+      const dir = analyticsState.adskMasterSortAsc ? 1 : -1;
+      list.sort((a, b) => {
+        if (sk === "district") return String(a.district || "").localeCompare(String(b.district || "")) * dir;
+        return ((a[sk] || 0) - (b[sk] || 0)) * dir;
+      });
+
+      const tbody = document.getElementById("adskMasterDistTbody");
+      if (tbody) {
+        tbody.innerHTML = list.length === 0
+          ? '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px;">No ADSK district records found.</td></tr>'
+          : list.map((r, i) => `
+            <tr class="${isDm ? 'dm-own-row' : ''}">
+              <td>${i + 1}</td>
+              <td><strong>${escapeHtml(r.district)}</strong></td>
+              <td>${fmtNum(r.totalAdsk)}</td>
+              <td><span class="badge-pill badge-green">${fmtNum(r.trainedAdsk)}</span></td>
+              <td><span class="badge-pill ${r.untrainedAdsk > 0 ? 'badge-red' : 'badge-blue'}">${fmtNum(r.untrainedAdsk)}</span></td>
+              <td><strong>${Number(r.trainingPct || 0).toFixed(1)}%</strong></td>
+              <td>${fmtNum(r.activeAdsk)}</td>
+              <td>${fmtNum(r.zeroAdsk)}</td>
+              <td><strong>${fmtNum(r.totalAch)}</strong></td>
+            </tr>
+          `).join("");
+      }
+    }
+
+    function exportAdskTrainingSummaryExcel() {
+      const allRows = analyticsState.adskDistrictSummary || [];
+      const isDm = analyticsState.isDm && analyticsState.userDistrict;
+      const list = isDm ? allRows.filter(r => r.district === analyticsState.userDistrict) : allRows;
+      if (!list.length || typeof XLSX === "undefined") return;
+      const rows = list.map((r, i) => ({
+        "S.No": i + 1,
+        "District": r.district,
+        "Total ADSK": r.totalAdsk || 0,
+        "Training Attended": r.trainedAdsk || 0,
+        "Training Pending": r.untrainedAdsk || 0,
+        "Training %": Number((r.trainingPct || 0).toFixed(2)),
+        "Working ADSK": r.activeAdsk || 0,
+        "Zero Work": r.zeroAdsk || 0,
+        "Total eKYC Count": r.totalAch || 0
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "ADSK Training Summary");
+      XLSX.writeFile(wb, "Labour_eKYC_ADSK_Training_Summary.xlsx");
+    }
+
+    function debouncedAdskVleSearch() {
+      clearTimeout(analyticsState.adskVleSearchTimer);
+      analyticsState.adskVleSearchTimer = setTimeout(() => loadAdskVlePage(1), 350);
+    }
+
+    function changeAdskVlePage(delta) {
+      loadAdskVlePage(analyticsState.adskVlePage + delta);
+    }
+
+    async function loadAdskVlePage(page) {
+      analyticsState.adskVlePage = Math.max(1, page || 1);
+      const offset = (analyticsState.adskVlePage - 1) * analyticsState.adskVlePageSize;
+      const district = analyticsState.isDm && analyticsState.userDistrict
+        ? analyticsState.userDistrict
+        : (document.getElementById("adskVleDistFilter").value || "");
+      const trainingStatus = document.getElementById("adskVleTrainFilter").value;
+      const workStatus = document.getElementById("adskVleWorkFilter").value;
+      const search = (document.getElementById("adskVleSearch").value || "").trim();
+
+      const tbody = document.getElementById("adskVleTbody");
+      if (tbody) tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:#64748b;padding:18px;">Loading ADSK VLEs...</td></tr>';
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({
+            action: "getLabourReportDrilldown",
+            segment: "adsk_master",
+            district,
+            trainingStatus,
+            workStatus,
+            search,
+            offset,
+            limit: analyticsState.adskVlePageSize
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || "Failed to load ADSK VLEs");
+
+        const mCols = data.monthCols || analyticsState.monthCols || [];
+        analyticsState.adskVleTotal = data.total || 0;
+        analyticsState.adskVleCurrentItems = data.items || [];
+
+        const thead = document.getElementById("adskVleThead");
+        if (thead) {
+          thead.innerHTML = `<tr>
+            <th>S.No</th>
+            <th onclick="sortAdskVleTable('cscId')">CSC ID ⇅</th>
+            <th onclick="sortAdskVleTable('operator')">VLE Name ⇅</th>
+            <th onclick="sortAdskVleTable('district')">District ⇅</th>
+            <th onclick="sortAdskVleTable('block')">Block ⇅</th>
+            <th onclick="sortAdskVleTable('gp')">GP ⇅</th>
+            <th onclick="sortAdskVleTable('trained')">Training ⇅</th>
+            ${mCols.map(m => `<th onclick="sortAdskVleTable('month:${escapeHtml(m)}')">${escapeHtml(m)} ⇅</th>`).join("")}
+            <th onclick="sortAdskVleTable('total')">Total Count ⇅</th>
+          </tr>`;
+        }
+
+        const infoEl = document.getElementById("adskVleCountInfo");
+        if (infoEl) {
+          infoEl.innerHTML = `Matching ADSK VLEs: <strong>${fmtNum(data.total)}</strong> &bull; Trained: <strong style="color:#15803d;">${fmtNum(data.trainedCount)}</strong> &bull; Pending: <strong style="color:#b91c1c;">${fmtNum(data.untrainedCount)}</strong> &bull; Working: <strong>${fmtNum(data.workingCount)}</strong> &bull; Total eKYC: <strong>${fmtNum(data.combinedTotal)}</strong>`;
+        }
+
+        renderAdskVleRows(offset);
+
+        const totalPages = Math.max(1, Math.ceil(analyticsState.adskVleTotal / analyticsState.adskVlePageSize));
+        const pageInfo = document.getElementById("adskVlePageInfo");
+        if (pageInfo) pageInfo.textContent = `Page ${analyticsState.adskVlePage} of ${totalPages} (${fmtNum(analyticsState.adskVleTotal)} ADSK VLEs)`;
+        const prevBtn = document.getElementById("adskVlePrevBtn");
+        const nextBtn = document.getElementById("adskVleNextBtn");
+        if (prevBtn) prevBtn.disabled = analyticsState.adskVlePage <= 1;
+        if (nextBtn) nextBtn.disabled = analyticsState.adskVlePage >= totalPages;
+      } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;color:#dc2626;padding:18px;">Error: ${escapeHtml(err.message || err)}</td></tr>`;
+      }
+    }
+
+    function sortAdskVleTable(key) {
+      if (analyticsState.adskVleSortKey === key) {
+        analyticsState.adskVleSortAsc = !analyticsState.adskVleSortAsc;
+      } else {
+        analyticsState.adskVleSortKey = key;
+        analyticsState.adskVleSortAsc = (key === "cscId" || key === "operator" || key === "district" || key === "block" || key === "gp");
+      }
+      renderAdskVleRows((analyticsState.adskVlePage - 1) * analyticsState.adskVlePageSize);
+    }
+
+    function renderAdskVleRows(offset) {
+      const mCols = analyticsState.monthCols || [];
+      const items = [...(analyticsState.adskVleCurrentItems || [])];
+      const sk = analyticsState.adskVleSortKey || "total";
+      const dir = analyticsState.adskVleSortAsc ? 1 : -1;
+      items.sort((a, b) => {
+        if (sk === "trained") return (Number(a.trained) - Number(b.trained)) * dir;
+        if (sk === "cscId" || sk === "operator" || sk === "district" || sk === "block" || sk === "gp") {
+          return String(a[sk] || "").localeCompare(String(b[sk] || "")) * dir;
+        }
+        if (sk.startsWith("month:")) {
+          const mName = sk.slice(6);
+          return (((a.months && a.months[mName]) || 0) - ((b.months && b.months[mName]) || 0)) * dir;
+        }
+        return ((a[sk] || 0) - (b[sk] || 0)) * dir;
+      });
+
+      const tbody = document.getElementById("adskVleTbody");
+      if (!tbody) return;
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="${8 + mCols.length}" style="text-align:center;color:#64748b;padding:18px;">No matching ADSK VLEs found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map((r, i) => `
+        <tr>
+          <td>${offset + i + 1}</td>
+          <td><strong>${escapeHtml(r.cscId)}</strong></td>
+          <td>${escapeHtml(r.operator || "-")}</td>
+          <td>${escapeHtml(r.district)}</td>
+          <td>${escapeHtml(r.block || "-")}</td>
+          <td>${escapeHtml(r.gp || "-")}</td>
+          <td><span class="badge-pill ${r.trained ? 'badge-green' : 'badge-red'}">${r.trained ? 'Attended' : 'Not Attended'}</span></td>
+          ${mCols.map(m => `<td>${fmtNum((r.months && r.months[m]) || 0)}</td>`).join("")}
+          <td><strong>${fmtNum(r.total)}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    async function exportAdskVlesExcel() {
+      if (typeof XLSX === "undefined") return;
+      const district = analyticsState.isDm && analyticsState.userDistrict
+        ? analyticsState.userDistrict
+        : (document.getElementById("adskVleDistFilter").value || "");
+      const trainingStatus = document.getElementById("adskVleTrainFilter").value;
+      const workStatus = document.getElementById("adskVleWorkFilter").value;
+      const search = (document.getElementById("adskVleSearch").value || "").trim();
+      setLoading(true, "Preparing ADSK VLEs Export...");
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: workerHeaders(),
+          body: JSON.stringify({
+            action: "getLabourReportDrilldown",
+            segment: "adsk_master",
+            district,
+            trainingStatus,
+            workStatus,
+            search,
+            offset: 0,
+            limit: 5000
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || "Export failed");
+        const items = data.items || [];
+        if (!items.length) { alert("No matching ADSK VLE records to export."); return; }
+        const mCols = data.monthCols || analyticsState.monthCols || [];
+        const rows = items.map((r, i) => {
+          const obj = {
+            "S.No": i + 1,
+            "CSC ID": r.cscId,
+            "VLE Name": r.operator || "-",
+            "District": r.district,
+            "Block": r.block || "-",
+            "GP": r.gp || "-",
+            "Training Status": r.trained ? "Attended" : "Not Attended"
+          };
+          mCols.forEach(m => { obj[m] = (r.months && r.months[m]) || 0; });
+          obj["Total Count"] = r.total || 0;
+          return obj;
+        });
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "ADSK VLEs");
+        XLSX.writeFile(wb, "Labour_eKYC_ADSK_VLEs.xlsx");
+      } catch (err) {
+        alert("Export error: " + (err.message || err));
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function switchAnalyticsSubModule(mod) {
+      const panels = {
+        overview: "subModOverview",
+        district: "subModDistrict",
+        adsk: "subModAdsk",
+        vle: "subModVle"
+      };
+      const btns = {
+        overview: "subModBtnOverview",
+        district: "subModBtnDistrict",
+        adsk: "subModBtnAdsk",
+        vle: "subModBtnVle"
+      };
+      Object.keys(panels).forEach(k => {
+        const p = document.getElementById(panels[k]);
+        const b = document.getElementById(btns[k]);
+        if (p) p.style.display = (k === mod) ? "block" : "none";
+        if (b) b.classList.toggle("active", k === mod);
+      });
+      if (mod === "adsk" && analyticsState.loaded && !analyticsState.adskVleLoaded) {
+        analyticsState.adskVleLoaded = true;
+        loadAdskVlePage(1);
+      }
+    }
+
     function populateFocusAndVleFilters() {
       const dists = analyticsState.districts || [];
       const vleSel = document.getElementById("analyticsVleDistFilter");
       const aiSel = document.getElementById("aiFocusDistSelect");
+      const blkSel = document.getElementById("blockMonitorDistSelect");
+      const adskSel = document.getElementById("adskVleDistFilter");
 
       if (analyticsState.isDm && analyticsState.userDistrict) {
-        vleSel.innerHTML = `<option value="${escapeHtml(analyticsState.userDistrict)}">${escapeHtml(analyticsState.userDistrict)} (Locked)</option>`;
+        const lockedOpt = `<option value="${escapeHtml(analyticsState.userDistrict)}">${escapeHtml(analyticsState.userDistrict)} (Locked)</option>`;
+        vleSel.innerHTML = lockedOpt;
         vleSel.value = analyticsState.userDistrict;
         vleSel.disabled = true;
 
         aiSel.innerHTML = `<option value="${escapeHtml(analyticsState.userDistrict)}">${escapeHtml(analyticsState.userDistrict)} (Your District)</option>`;
         aiSel.value = analyticsState.userDistrict;
         aiSel.disabled = true;
+
+        if (blkSel) {
+          blkSel.innerHTML = lockedOpt;
+          blkSel.value = analyticsState.userDistrict;
+          blkSel.disabled = true;
+        }
+        if (adskSel) {
+          adskSel.innerHTML = lockedOpt;
+          adskSel.value = analyticsState.userDistrict;
+          adskSel.disabled = true;
+        }
         document.getElementById("vleDrilldownTitle").textContent = `🔎 CSC / VLE Performance Drilldown (${analyticsState.userDistrict})`;
+        const adskTitle = document.getElementById("adskVleTrackerTitle");
+        if (adskTitle) adskTitle.textContent = `🧑‍💼 ADSK VLE-wise Training & Work Tracker (${analyticsState.userDistrict})`;
       } else {
         vleSel.disabled = false;
         vleSel.innerHTML = `<option value="">All Districts (${dists.length})</option>` +
@@ -1303,11 +1763,29 @@
         aiSel.disabled = false;
         aiSel.innerHTML = `<option value="ALL STATE">All State Overview</option>` +
           dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+
+        if (blkSel) {
+          blkSel.disabled = false;
+          blkSel.innerHTML = `<option value="ALL STATE">All State (Top Lagging Blocks)</option>` +
+            dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+        }
+        if (adskSel) {
+          adskSel.disabled = false;
+          adskSel.innerHTML = `<option value="">All Districts (${dists.length})</option>` +
+            dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+        }
         document.getElementById("vleDrilldownTitle").textContent = "🔎 CSC / VLE Performance Drilldown (All Districts)";
+        const adskTitle = document.getElementById("adskVleTrackerTitle");
+        if (adskTitle) adskTitle.textContent = "🧑‍💼 ADSK VLE-wise Training & Work Tracker (All Districts)";
       }
     }
 
     function onFocusDistrictChange() {
+      const aiSel = document.getElementById("aiFocusDistSelect");
+      const blkSel = document.getElementById("blockMonitorDistSelect");
+      if (aiSel && blkSel && !analyticsState.isDm) {
+        blkSel.value = aiSel.value;
+      }
       renderBlockMonitor();
       loadAiDistrictGuidance();
     }
@@ -1323,9 +1801,10 @@
     }
 
     function renderBlockMonitor() {
+      const blkSel = document.getElementById("blockMonitorDistSelect");
       const focusDist = analyticsState.isDm && analyticsState.userDistrict
         ? analyticsState.userDistrict
-        : (document.getElementById("aiFocusDistSelect").value || "ALL STATE");
+        : ((blkSel && blkSel.value) || "ALL STATE");
 
       const tbody = document.getElementById("analyticsBlockTbody");
       const titleEl = document.getElementById("blockMonitorTitle");
